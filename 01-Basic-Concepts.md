@@ -554,13 +554,13 @@ The operators and their arguments will result in an exit code, which will either
     $ test -x /bin/sh && echo "$?: File is executable"
     ```
 
- * ‹*string*›<sub>1</sub> **`=`** ‹*string*›<sub>2</sub>: compares *strings* for equality 
+ * ‹*string*›<sub>1</sub> **`=`** ‹*string*›<sub>2</sub>: compares *strings* for equality.
 
     ```sh
     $ test "hello" = "hello" && echo "$?: Strings are equal"
     ```
 
- * ‹*string*›<sub>1</sub> **`=`** ‹*string*›<sub>2</sub>: compares *strings* for inequality 
+ * ‹*string*›<sub>1</sub> **`=`** ‹*string*›<sub>2</sub>: compares *strings* for inequality.
 
     ```sh
     $ test "hello" != "world" && echo "$?: Strings are not equal"
