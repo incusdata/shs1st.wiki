@@ -264,7 +264,7 @@ See the [`whichshell.sh`][idgh-shs1st-whichshell_sh] script for examples obtaini
    https://en.wikipedia.org/wiki/Shebang_(Unix)
    "Wikipedia — Shebang (UNIX)"
 [idgh-shs1st-whichshell_sh]:
-   https://github.com/incusdata/shs1st/tree/main/misc#whichshellsh 
+   https://github.com/incusdata/shs1st/tree/main/misc#whichshellsh--show-system-login--script-shells
    "GitHub — Incus Data / Shell Script First / Miscellaneous / whichshell.sh"
 [lkd-procfs-pid]:
    https://www.kernel.org/doc/html/latest/filesystems/proc.html#process-specific-subdirectories
