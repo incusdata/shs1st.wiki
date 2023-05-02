@@ -571,10 +571,10 @@ Note that **`test`** does not provide a way to check if strings are greater or s
 ```sh
 $ test -f /etc/passwd       ; echo $?      #⇒0 (TRUE)
 $ test -f /not_there        ; echo $?      #⇒1 (FALSE)
-$ test -f "hell"  = "hell"  ; echo $?      #⇒0 (TRUE)
-$ test -f "hell" != "hell"  ; echo $?      #⇒1 (FALSE) 
-$ test -f "hell"  = "ello"  ; echo $?      #⇒1 (FALSE)
-$ test -f "hell" != "ello"  ; echo $?      #⇒0 (TRUE)
+$ test "hell"  = "hell"     ; echo $?      #⇒0 (TRUE)
+$ test "hell" != "hell"     ; echo $?      #⇒1 (FALSE) 
+$ test "hell"  = "ello"     ; echo $?      #⇒1 (FALSE)
+$ test "hell" != "ello"     ; echo $?      #⇒0 (TRUE)
 ```
 
 To compare integers as numbers and not as a sequence of characters, you can use `-eq` (equal-to), `-ne` (not-equal-to), `-gt` (greater-than), `-lt` (less-than), `-ge` (greater-or-equal-to), `-le` (less-than-or-equal-to) operators.
