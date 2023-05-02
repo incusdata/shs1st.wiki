@@ -2,6 +2,9 @@ In an interactive shell, a [command-line][w-cli] is roughly equivalent to a *sta
 
 The shell will normally display a *prompt* to indicate it is ready for your input. This is configurable (`PS1` & `PS2` variables); and each distribution has its own default prompt. By tradition, the last character will be a dollar sign (`$`) for normal users, and a percentage sign (`%`) for the `root` user. For some, a customised prompt is a very big deal — especially if has several colours, and use Unicode symbols. See [starship.rs][starship] and [OhMyZsh][gh-omz-themes] for examples (you'll need a [Nerd Font][nerdfonts]).
 
+[w-cli]:
+   https://en.wikipedia.org/wiki/Command-line_interface
+   "Wikipedia — Command-Line Interface"
 [starship]:
    https://starship.rs/
    "Starship — The minimal, blazing-fast, and infinitely customizable prompt for any shell!"
