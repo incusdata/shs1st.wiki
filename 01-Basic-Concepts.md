@@ -560,10 +560,10 @@ The operators and their arguments will result in an exit code, which will either
     $ test "hello" = "hello" && echo "$?: Strings are equal"
     ```
 
- * ‹*string*›<sub>1</sub> **`=`** ‹*string*›<sub>2</sub>: compares *strings* for equality 
+ * ‹*string*›<sub>1</sub> **`=`** ‹*string*›<sub>2</sub>: compares *strings* for inequality 
 
     ```sh
-    $ test "hello" = "world" && echo "$?: Strings are not equal"
+    $ test "hello" != "world" && echo "$?: Strings are not equal"
     ```
 
 Note that **`test`** does not provide a way to check if strings are greater or smaller (no *ordering* operators). The following command-line examples focus on the exit codes only:
