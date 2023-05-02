@@ -584,10 +584,10 @@ The only difference between **`test`** and its alias **`[`**, is that the latter
 ```sh
 $ [ -f /etc/passwd      ]  ; echo $?      #⇒0 (TRUE)
 $ [ -f /not_there       ]  ; echo $?      #⇒1 (FALSE)
-$ [ -f "hell"  = "hell" ]  ; echo $?      #⇒0 (TRUE)
-$ [ -f "hell" != "hell" ]  ; echo $?      #⇒1 (FALSE) 
-$ [ -f "hell"  = "ello" ]  ; echo $?      #⇒1 (FALSE)
-$ [ -f "hell" != "ello" ]  ; echo $?      #⇒0 (TRUE)
+$ [ "hell"  = "hell" ]     ; echo $?      #⇒0 (TRUE)
+$ [ "hell" != "hell" ]     ; echo $?      #⇒1 (FALSE) 
+$ [ "hell"  = "ello" ]     ; echo $?      #⇒1 (FALSE)
+$ [ "hell" != "ello" ]     ; echo $?      #⇒0 (TRUE)
 ```
 
 This alias exists mostly for cosmetic reasons and offers no additional value or behaviour.
