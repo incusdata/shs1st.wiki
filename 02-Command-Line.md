@@ -99,7 +99,7 @@ Here are some common features, shortcut keys:
 
 ### GNU Readline Library
 
-The **readline** library provides a set of functions for command-line editing, history manipulation, and text completion in interactive command-line programs. It is designed to be used by various shells and command-line applications and offers a consistent interface for command-line editing across different tools. Most of the features and shortcuts mentioned above are provided by the Readline library, and it can be customized by editing the .inputrc file in a user's home directory.
+The **readline** library provides a set of functions for command-line editing, history manipulation, and text completion in interactive command-line programs. It is designed to be used by various shells and command-line applications and offers a consistent interface for command-line editing across different tools. Most of the features and shortcuts mentioned above are provided by the Readline library, and it can be customized by editing the `.inputrc` file in a user's home directory.
 
 These are just a few examples of command-line editing features and shortcut keys available in many POSIX shells, primarily when using the Readline library. You can find a more comprehensive list in the Readline documentation or the documentation of your specific shell.
 ## Vi Mode
