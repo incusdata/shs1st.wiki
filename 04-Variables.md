@@ -78,7 +78,7 @@ Only exported variables are available in child processes. To export a variable, 
  * **`export ‹var›`**
  * **`export ‹var₁› ‹var₂› …`**
  * **`export ‹var›=‹value›`**
- * **`export ‹var₁›="‹value›" var₂=‹value› …`**
+ * **`export ‹var₁›="‹value₁›" var₂=‹value₂› …`**
 
 The last will create the ‹*var*›iable, if it does not exist, *and* mark it for export — an all-in-one service.
 
