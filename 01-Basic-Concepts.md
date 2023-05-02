@@ -638,8 +638,8 @@ The [**`diff(1p)`** command][man7-diff1p] normally require two files. We can use
 
 ```sh
 $ diff <(ls ‹dir₁›) <(ls ‹dir₂›)
-$ cmdA () { echo A; echo B; echo C; echo D }
-$ cmdB () { echo B; echo C; echo D; echo E }
+$ cmdA () { echo A; echo B; echo C; echo D; }
+$ cmdB () { echo B; echo C; echo D; echo E; }
 $ diff <(cmdA) <(cmdB)
 ```
 
