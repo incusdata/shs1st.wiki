@@ -185,7 +185,7 @@ POSIX provide a limited **`${`**…**`}`** expansion syntax, while **bash** & **
  * **`##`** — **`${‹var›##‹pattern›}`** &nbsp;&nbsp; ⇒ &nbsp;&nbsp; removes longest matching prefix ‹*pattern*› from ‹*var*›iable.
  
    ```sh
-   $ MYVAR=ABCDEFCHI; echo "|${MYVAR#A*C}|"     #⇒|CHI|
+   $ MYVAR=ABCDEFCHI; echo "|${MYVAR##A*C}|"     #⇒|HI|
    ```
  
  * **`%`** — **`${‹var›%‹pattern›}`** &nbsp;&nbsp; ⇒ &nbsp;&nbsp; removes shortest matching suffix ‹*pattern*› from ‹*var*›iable.
