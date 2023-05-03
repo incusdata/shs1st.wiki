@@ -325,7 +325,7 @@ Here is a `while` loop example that will repeat its ‹*body*› commands 5 time
 ```sh
 $ i=1
 $ while test $i -le 5; do
-…   printf "$i "; done ; echo
+…   printf "$i "
 …   i=$(( i + 1 ))
 … done
 ```
