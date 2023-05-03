@@ -60,7 +60,7 @@ If a ‹*script*› is on your `PATH`, you can now execute it like a ‘normal�
 
 # Script Output
 
-The primary commands for producing output from scripts are [**`echo(1p)`**][man7-echo1p] and [**`printf`**][man7-printf1p]. Linux (GNU) versions ([**`echo(1)`**][man7-echo1] and [**`printf(1)`**][man7-printf1]) have extensions over the POSIX versions.
+The primary commands for producing output from scripts are [**`echo(1p)`**][man7-echo1p] and [**`printf(1p)`**][man7-printf1p]. Linux (GNU) versions ([**`echo(1)`**][man7-echo1] and [**`printf(1)`**][man7-printf1]) have extensions over the POSIX versions.
 
 ## `echo` Command
 
