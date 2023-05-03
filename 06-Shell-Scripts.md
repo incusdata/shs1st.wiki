@@ -160,9 +160,9 @@ Any semicolon (`;`) can be replaced with a newline, and after any of `then` and 
 
 If the logic (algorithm) requires selection of one branch from more than two, you can add any number of **`elif`** clauses. The **`else`** clause remains optional, but if present, must appear as the last clause.
 
-&nbsp;&nbsp;&nbsp;&nbsp; **`if ‹condition1›; then`**  
+&nbsp;&nbsp;&nbsp;&nbsp; **`if ‹condition₁›; then`**  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ‹*true-branch*›  
-&nbsp;&nbsp;&nbsp;&nbsp; **`elif ‹condition2›; then`**  
+&nbsp;&nbsp;&nbsp;&nbsp; **`elif ‹condition₂›; then`**  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ‹*true-branch*›  
 &nbsp;&nbsp;&nbsp;&nbsp; …  
 &nbsp;&nbsp;&nbsp;&nbsp; **`else`**  
