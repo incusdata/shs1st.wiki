@@ -78,7 +78,7 @@ If you run the last command-line in **bash** or **zsh**, adding the `-e` option,
 
 ```sh
 # bash or zsh
-$ echo "\x1B[2J\x1B[0H"
+$ echo -e "\x1B[2J\x1B[0H"
 ```
 
 The **bash** and **zsh** implementations of [**`echo(1)`**][man7-echo1] supports Unicode character codes with `-e` and `\x`, but also allows `\u`, as in `\u1F40C` for Unicode `U+1F40C`: &#x1F40C;
