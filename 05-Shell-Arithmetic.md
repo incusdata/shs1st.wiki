@@ -47,8 +47,8 @@ The matching operator requires a regular expression, but is always anchored at t
 ```sh
 $ expr linux : lin                   #⇒3
 $ expr Linux : lin                   #⇒0
-$ expr Linux : \[Ll]in               #⇒3
-$ count=$(expr Linux : \[Ll\]i.\*x)
+$ expr Linux : [Ll]in                #⇒3
+$ count=$(expr Linux : [Ll]i.\*x)
 $ echo $count                        #⇒5
 ```
 
@@ -99,8 +99,8 @@ To limit the number of decimals in output, you can set the `scale`; or you can u
 $ echo "2 + 3 * 4"           | bc        #⇒14
 $ echo "2.5 * s(0.5)"        | bc -l     #⇒1.19856384651050750067
 $ echo "scale=4; 2.5*s(0.5)" | bc -l     #⇒1.1985
-$ printf "%.4f" \
-…      $(echo "2.5*s(0.5)\n" | bc -l)    #⇒1.1986
+$ printf "%.4f\n" \
+…      $(echo "2.5*s(0.5)"   | bc -l)    #⇒1.1986
 ```
 
 For several line long calculations, you can use [**`cat`**][man7-cat1p] with a [heredoc][w-heredoc], or a heredoc by itself:
