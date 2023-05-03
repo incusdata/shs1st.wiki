@@ -332,7 +332,7 @@ $ while test $i -le 5; do
 
 ```sh
 $ line="ABC DEF GHI"
-$ printf "%s\n" "$line" | while IFS= read -r w; do echo "$w"; done
+$ printf "%s\n" $line | while IFS= read -r w; do echo "$w"; done
 ```
 
 ```sh
