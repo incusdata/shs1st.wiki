@@ -359,6 +359,8 @@ The standard POSIX [**`for`** loop][ss64-bash-for] should ideally be called `for
 Anywhere a `;` or a `do` appear, we can add a newline. It is thus possible (though not common) to write a `for` loop in one line; or we can split it across lines.
 
 ```sh
+$ line="ABC DEF GHI"
+$ for w in $line; do echo "$w"; done
 $ for i in 1 2 3; do printf " %02d" $i; done      #⇒ 01 02 03
 $ echo
 $ for i in 1 2 3; do
