@@ -459,14 +459,15 @@ Here is an example that uses `break 2` to terminate the outer loop from within t
 #
 # Search for a file in the current directory and its subdirectories.
 #
+file="file.txt"
 for dir in . */; do
-  if [ -e "${dir}file.txt" ]; then
-    echo "Found file.txt in $dir"
+  if [ -e "${dir}${file}" ]; then
+    echo "Found $file in $dir"
     break
   fi
   for subdir in "${dir}"*/; do
-    if [ -e "${subdir}file.txt" ]; then
-      echo "Found file.txt in $subdir"
+    if [ -e "${subdir}${file}" ]; then
+      echo "Found $file in $subdir"
       break 2
     fi
   done
