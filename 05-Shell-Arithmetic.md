@@ -299,7 +299,7 @@ The operators in arithmetic expansions have a precedence, shown here in decreasi
  1. Parentheses `(…)`
  1. Exponentiation `**`
  1. Augmentation (prefix & postfix) `++`, `--`
- 1. Unary operators `+`, `-`, `!, and `~`
+ 1. Unary operators `+`, `-`, `!`, and `~`
  1. Multiplicative operators `*`, `/`, and `%`
  1. Additive operators `+` and `-`
  1. Bitwise shift operators `<<` and `>>`
