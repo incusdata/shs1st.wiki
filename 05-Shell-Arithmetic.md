@@ -328,7 +328,7 @@ Here ‹*op*› is a binary operator (one that takes two operands), like `+`, `-
 
 The **bash** and **zsh** shells support a notation for integer literals in any base from 2 to 32 inclusive:
 
- * **`$((‹base›‹digits›))`** &nbsp; ⇒ &nbsp; ‹*base*› ∈  [`2` … `36`].
+ * **`$((‹base›#‹digits›))`** &nbsp; ⇒ &nbsp; ‹*base*› ∈  [`2` … `36`].
 
 And, the [**`printf`**][man7-printf1p] command can write integers in decimal (base 10: `%d`), or octal (base 8: `%o`) or hexadecimal (base 16: `%x` or `%X`). Combining these topics, we can, for example, ‘convert’ `01111` to decimal, octal and hex as follows:
 
