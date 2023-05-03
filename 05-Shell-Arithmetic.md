@@ -37,8 +37,8 @@ Some of the operators that `expr` supports are shell special characters, and mus
  1. Multiplicative: `*` (times), `/` (division), `%` (modulus).
  1. Additive: `+` (addition), `-` (subtraction).
  1. Comparison: `=`, `!=`, `>`, `>=`, `<`, `<=`.
- 1. Logical AND: `‹expr₁› & ‹expr₂›` &nbsp; ⇒  &nbsp returns ‹*expr*₁› if *both* expressions are non-null or `0`, else returns `0`.
- 1. Logical OR: `‹expr₁› | ‹expr₂›`  &nbsp; ⇒ &nbsp returns ‹*expr*₁› if not null or `0`, else returns ‹*expr*₂› if not null, else return `0`.
+ 1. Logical AND: `‹expr₁› & ‹expr₂›` &nbsp; ⇒  &nbsp; returns ‹*expr*₁› if *both* expressions are non-null or `0`, else returns `0`.
+ 1. Logical OR: `‹expr₁› | ‹expr₂›`  &nbsp; ⇒ &nbsp; returns ‹*expr*₁› if not null or `0`, else returns ‹*expr*₂› if not null, else return `0`.
 
 > **NOTE** — Not well documented, but the unary `-` operator can be applied before integer expressions (not as a separate argument, like all the others).
 
