@@ -336,7 +336,7 @@ $ echo "$line" | while IFS= read w; do echo "$w"; done
 ```
 
 ```sh
-$ ls | while read line; do echo $line; done
+$ ls | while read line; do echo "$line"; done
 ```
 
 It is often convenient to pipe text to a `while` loop, or to provide it with a file standard input. A heredoc can also be useful, since it satisfies the requirement. This often combined with the `read` command.
@@ -404,8 +404,8 @@ $ for file in $(ls): do echo "$file"; done        #⇒ file listing.
 
 Again, **bash** and **zsh** provide a C-style `for` loop which is very convenient for situations when you know beforehand how many iterations are required.
 
-&nbsp;&nbsp;&nbsp;&nbsp; **`for (( ‹init› ; ‹condition› ; ‹augment› )); do`**  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ‹*command*›
+&nbsp;&nbsp;&nbsp;&nbsp; **`for (( ‹init› ; ‹condition› ; ‹augment› )); do`**<br/>
+&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; ‹*command*›<br/>
 &nbsp;&nbsp;&nbsp;&nbsp; **`done`**
 
  * ‹*init*› &nbsp; ⇒ &nbsp; executed once; used to initialise counter variables.
