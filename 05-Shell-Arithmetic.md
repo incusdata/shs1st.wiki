@@ -399,7 +399,7 @@ is equivalent to the shorthand (compound) form:
 
 &nbsp;&nbsp;&nbsp;&nbsp; **`let "‹var› ‹op›= ‹expr›"`** 
 
-All the operators as found under [Arithmetic Expansions](#arithmetic-expansion] are supported, with the same levels of precedence.
+All the operators as found under [Arithmetic Expansions](#arithmetic-expansion) are supported, with the same levels of precedence.
 
 [ss64-bash-let]:
    https://ss64.com/bash/let.html
