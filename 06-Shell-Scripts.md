@@ -554,7 +554,7 @@ This will store the standard output of the ‹*command*› into the ‹*var*›i
 However, `read` is often used for interactive input; normally after some prompt text.
 
 ```sh
-$ printf "Name?: ") ; read name
+$ printf "Name?: " ; read name
 $ printf "Hello, $name!"
 ```
 
