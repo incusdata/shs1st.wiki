@@ -563,7 +563,7 @@ There is only one POSIX-compliant option for `read`, which is very common:
  * **`-r`** &nbsp; ⇒ &nbsp; Prevents `read` from interpreting backslash escapes.
 
 ```sh
-$ printf "Name?: ") ; read -r name
+$ printf "Name?: " ; read -r name
 $ printf "Hello, $name!"
 ```
 
