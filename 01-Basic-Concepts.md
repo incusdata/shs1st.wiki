@@ -319,7 +319,7 @@ Variable expansions involving the dollar sign (**`$`**), are discussed [elsewher
    https://en.wikipedia.org/wiki/Regular_expression
    "Wikipedia — Regular Expression"
 [idgh-wiki-concepts-varexp]:
-   https://github.com/incusdata/shs1st/wiki/03-Variables#variable-expansion
+   https://github.com/incusdata/shs1st/wiki/04-Variables#variable-expansion
    "GitHub — Incus Data / Shell Script First / Wiki / Variables # Variable Expansion"
 
 ## Special Characters
@@ -595,7 +595,7 @@ This alias exists mostly for cosmetic reasons and offers no additional value or 
 Commands like **`true`** always return an exit code of `0`, and **`false`** always returns and exit code of **`1`** 
 
 [idgh-shs1st-exitcode-sh]:
-   https://github.com/incusdata/shs1st/tree/main/misc#exitcodesh
+   https://github.com/incusdata/shs1st/tree/main/misc#exitcodesh--control-exit-codes
    "Shell Script First — incusdata/shs1st/misc/exitcode.sh"
 [w-exit]:
    https://en.wikipedia.org/wiki/Exit_status
