@@ -242,7 +242,7 @@ Here is an simple example from a script, that will exit with an error message to
 
 ```sh
 case "$num" in
-   ""|*[^0-9]) >&2 echo "$num is not an integer" ; exit 1 ;;
+   ""|*[!0-9]) >&2 echo "$num is not an integer" ; exit 1 ;;
 esac
 ```
 
@@ -250,7 +250,7 @@ To match an optional `+` or `-` before the integer, you will have to be more cre
 
 ```sh
 case "$num" in
-   ""|*[^0-9]) 
+   ""|*[!0-9]) 
       >&2 echo "$num is not an integer" ; exit 1
       ;;
    +[0-9]*|-[0-9]*|[0-9]*)
