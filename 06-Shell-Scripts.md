@@ -171,11 +171,11 @@ If the logic (algorithm) requires selection of one branch from more than two, yo
 
 ```sh
 $ myvar=2
-$ if test $myvar -eq 1 ]; then
+$ if test $myvar -eq 1; then
 …    echo "$myvar EQUALS 1"
-… elif test $myvar -eq 2 ]; then
+… elif test $myvar -eq 2; then
 …    echo "$myvar EQUALS 2"
-… elif test $myvar -eq 3 ]; then
+… elif test $myvar -eq 3; then
 …    echo "$myvar EQUALS 3"
 … else
 …    echo "$myvar is not 1, 2 or 3" 
