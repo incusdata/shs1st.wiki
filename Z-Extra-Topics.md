@@ -224,7 +224,7 @@ The [`env`][man7-env1p] command is an external program, usually found in `/usr/b
 
 Both methods will set the environment variable only for the duration of the specified command, and the variable will not persist in the current shell environment. However, with `env ‹var›=‹value› ‹command›`, the variable is set for the new process created by the `env` command, and it will be inherited by any child processes spawned by that command.
 
-In most cases, the difference between the two methods will not significantly impact the behaviour of the command you are running. However, in some specific cases or when dealing with non-POSIX-compliant shells or programs, you might observe differences in behaviour. In general, `‹var›=‹value› ‹command›’ is more portable across various shells, while `env ‹var›=‹value› ‹command› can be used to set environment variables for programs that are not necessarily shell scripts.
+In most cases, the difference between the two methods will not significantly impact the behaviour of the command you are running. However, in some specific cases or when dealing with non-POSIX-compliant shells or programs, you might observe differences in behaviour. In general, ‘`‹var›=‹value› ‹command›`’ is more portable across various shells, while ‘`env ‹var›=‹value› ‹command›`’ can be used to set environment variables for programs that are not necessarily shell scripts.
 
 ## [XARGS][man7-xargs1p]
 
