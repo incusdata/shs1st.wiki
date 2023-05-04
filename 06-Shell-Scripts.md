@@ -694,7 +694,7 @@ done
 
 We can easily handle [command-line options][idgh-shs1st-wiki-concepts-clopts] using the [**`getopt(1)`**][man7-getopt1] command, which was designed to be used in a loop. Before the loop, you need to set up the valid options. Versions of `getopt` can support long options, while the POSIX [**`getopts(1p)`** command][man7-getopts1p] can only handle short options. 
 
-&nbsp;&nbsp;&nbsp;&nbsp; `‹opt-var›=getopt -o ‹options› -- "$@"`  
+&nbsp;&nbsp;&nbsp;&nbsp; `‹opt-var›=$(getopt -o ‹options› -- "$@"`)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp; `eval set -- "$‹opt-var›"`
 
 * `‹opt-var›` &nbsp; ⇒ &nbsp; arbitrary variable, often called `OPTS`.

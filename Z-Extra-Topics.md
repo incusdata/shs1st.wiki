@@ -204,7 +204,7 @@ In this example, `exec 5< input.txt` opens the `input.txt` file for reading and 
 
 ## [ENV][man7-env1p]
 
-In the context of POSIX shells, both `‹var›=‹value› ‹command›` and ‘`env ‹var›=‹value› ‹command›’ are used to set environment variables for the duration of the single command. However, there are some differences between the two:
+In the context of POSIX shells, both `‹var›=‹value› ‹command›` and ‘`env ‹var›=‹value› ‹command›`’ are used to set environment variables for the duration of the single command. However, there are some differences between the two:
 
 [man7-env1p]:
    https://man7.org/linux/man-pages/man1/env.1p.html
