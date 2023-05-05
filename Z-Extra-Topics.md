@@ -168,7 +168,7 @@ If you have existing Bash scripts and want to switch to Zsh, it is generally rec
 
 # Signals & Traps
 
-[Signals][w-signal] or *interrupts* is a form of [inter-process communication][w-ipc] (IPC), which involves sending a *signal* to a process given a process ID (PID). Signals are often send with the [**kill(1p)**][man7-kill1p] command. A process can elect to *handle* ([**trap**][man7-trap1p] any given signal, ignore it, or allow for the system's default handling of the signal.
+[Signals][w-signal] or *interrupts* is a form of [inter-process communication][w-ipc] (IPC), which involves sending a *signal* to a process given a process ID (PID). Signals are often send with the [**kill(1p)**][man7-kill1p] command. A process can elect to [**trap(1p)**][man7-trap1p] or *handle* any given signal, ignore it, or let the shell handle it.
 
 [w-signal]:
    https://en.wikipedia.org/wiki/Signal_(IPC)
@@ -187,8 +187,9 @@ If you have existing Bash scripts and want to switch to Zsh, it is generally rec
 
 Signals have numerical values, but many tools accept a named value. For example, **INT** (often documented as **SIGINT**), has numerical value **2**. This signal is send to the foreground process when ‹Ctrl+C› is pressed.
 
-Here is a list of some important POSIX-compliant signals, some of which can be instigated from the terminal keyboard (assuming it is not in raw mode).
+Here is a list of some important POSIX-compliant signals, some of which can be instigated from the terminal keyboard (assuming it is not in [raw mode][w-term-mode]).
 
+#### Table: POSIX-Compliant Signals
 | signal | description                                                 |
 |:-------|:------------------------------------------------------------|
 | **ABRT**&nbsp;(6)  | Abort signal from C [**abort(3)**][man7-c-abort] API function. |
@@ -196,6 +197,7 @@ Here is a list of some important POSIX-compliant signals, some of which can be i
 | **CONT**&nbsp;(18) | Continue if stopped with **SIGSTOP** (‹Ctrl+Q›). |
 | **HUP**&nbsp;(1)   | Hangup detected on controlling terminal or death of controlling process. |
 | **INT**&nbsp;(2)   | Interrupt from the keyboard with ‹Ctrl+C›. |
+| **KILL**&nbsp;(9)  | Send untrappable termination signal. |
 | **QUIT**&nbsp;(3)  | Quit from the keyboard with core dump (‹Ctrl-\\›). |
 | **STOP**&nbsp;(19) | Stop process (‹Ctrl+S›). |
 | **TERM**&nbsp;(15) | Termination signal. |
@@ -203,14 +205,44 @@ Here is a list of some important POSIX-compliant signals, some of which can be i
 
 The command ‘[**kill(1p)**][man7-kill1p] **-l**’ command will list all signals the shell supports by name. Signals like **SIGKILL**, cannot be handled (trapped) in scripts.
 
+The **bash** shell also support some *pseudo-signals*, where **EXIT** can be simulated in a POSIX-compliant shell with ‘[**trap**][man7-trap1p] … **0**’.
+
+#### Table: Bash Pseudo-Signals
+| signal | description                                                 |
+|:-------|:------------------------------------------------------------|
+| **DEBUG**  | Fires before every command (found in **\$BASH_COMMAND**). |
+| **ERR*     | Send when any command exits with non-zero exit code. |
+| **EXIT**   | Send just before script exits normally, or with [**exit(1p)**][man7-exit1p]. |
+| **RETURN** | Send when a shell function or sourced script terminates. |
+
+The **zsh** shell supports the same pseudo-signals, but does not have and equivalent for **\$BASH_COMMAND**. It has other [options][man-zshopts] to help facilitate debugging.
+
 [man7-c-abort]:
    https://man7.org/linux/man-pages/man3/abort.3.html
    "abort(3) — <stdlib.h> — Cause abnormal process termination"
 [man7-c-alarm]:
    https://man7.org/linux/man-pages/man2/alarm.2.html 
    "alarm(2) — <unistd.h> — Set an alarm clock for delivery of a signal"
+[w-term-mode]:
+   https://en.wikipedia.org/wiki/Terminal_mode
+   "Wikipedia — Terminal Modes"
+[man7-exit1p]:
+   https://man7.org/linux/man-pages/man1/exit.1p.html
+   "exit(1p) — Cause shell or script to exit"
+[die-zshopts]:
+   https://linux.die.net/man/1/zshoptions
+   "zshoptions — setopt / getopt"
+[man-zshopts]:
+   https://manned.org/zshoptions.1
+   "ZSHOPTIONS(1) — zsh options (setopt/unsetopt)"
 
 ## Traps
+
+The [**trap(1p)**][man7-trap1p] command can execute arbitrary ‹*command*›s or functions for one or more ‹*signal*›s.
+
+&nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; ‹*command*› &nbsp; ‹*signal₁*›[ ‹*signal₂› … ]
+
+The ‹*command*› is often enclosed in single quotes, especially if it contains multiple commands separated with semicolons. It can also be a function name, which need only be defined once the ‹*command*› is executed.
 
 # Commands
 
