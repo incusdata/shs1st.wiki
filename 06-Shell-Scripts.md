@@ -103,6 +103,18 @@ Non-format specifier characters are printed ‘as is’. Characters can be enter
 
 To print a single percentage sign, you must use two: `%%`.
 
+```sh
+$ printf "%% gain = %.2f%%" 12.34    #⇒ % gain = 12.34%
+```
+
+An interesting feature of the [**printf**][man7-printf1p] command, is that the format string will be *repeated* or *re-applied* for the any remaining arguments not yet accounted for.
+
+```sh
+$ printf "%02d " 1 2 3               #⇒ 01 02 03
+$ printf "A:%02d " 1 2 3             #⇒ A:01 A:02 A:03
+$ printf "%s-%d " A 1 B 2 C 3        #⇒ A-1 B-2 C-3
+```
+
 [man7-printf1p]:
    https://man7.org/linux/man-pages/man1/printf.1p.html
    "man7/printf(1p) — Write formatted output"
@@ -112,6 +124,46 @@ To print a single percentage sign, you must use two: `%%`.
 [man7-printf3]:
    https://man7.org/linux/man-pages/man3/printf.3.html
    "man7/printf(3) — Write formatted output to standard output"
+
+# Test Command
+
+The [**test**][man7-test1p] command has an alias: **[**, the only difference being that if called as ‘**[**’, the last ‹*arg*›ument must be a ‘**]**’. Apart from error messages, the [**test**][man7-test1p] command produces no output other than an exit code. This command is often used in selection and iteration statements.
+
+```sh
+$ test ABC = DEF  ; echo $?               #⇒1
+$ [ ABC = DEF ]   ; echo $?               #⇒1
+$ test ABC = ABC  ; echo $?               #⇒0
+$ [ ABC = ABC ]   ; echo $?               #⇒0
+```
+
+The exit code of [**test**][man7-test1p] will be **0** to indicate TRUE and **1**, to indicate FALSE. Its arguments are defined in terms of options called *operators* to resemble some simple syntax.
+
+It distinguishes between string comparisons (**`=`** and **`!=`**) and integer comparisons (**`-eq`**, **`-ne`**). Strings can only be compared for equality or inequality, while integer comparisons also allow for **`-le`** (less or equal), **`-ge`** (greater or equal), **`-lt`** (less than) and **`-gt`** (greater than).
+
+The logical NOT ‘operator’ is an exclamation mark (**!**), and [**test**][man7-test1p] can take a maximum of 4 arguments. Parentheses arguments (which may need to be escaped) can be used for grouping and forcing precedence.
+
+```sh
+$ test !                 ; echo $?        #⇒0
+$ test \( 12 -eq 23 \)   ; echo $?        #⇒1
+$ test ! \( 12 -eq 23 \) ; echo $?        #⇒0
+$ [ ! ]                  ; echo $?        #⇒0
+$ [ ! \( 1 -eq 2 \) ]    ; echo $?        #⇒0
+```
+
+To perform more complex logical AND and OR comparisons, it must be combined with the **`&&`** and **`||`** pipeline operators.
+
+```sh
+$ test 1 -eq 2 || test 1 -eq 1  ; echo $? #⇒0
+$ [ 1 -eq 2 ] || [ 1 -eq 1 ]    ; echo $? #⇒0
+$ test 3 -ge 1 && test 3 -le 10 ; echo $? #⇒0
+$ [ 3 -ge 1 ] && [ 3 -le 10 ]   ; echo $? #⇒0
+```
+
+The most common mistake is to assume this is some kind of shell language syntax. It simple a *command* taking arguments, returning an *exit code*. The arguments are designed to somewhat resemble a syntax.
+
+[man7-test1p]:
+   https://man7.org/linux/man-pages/man1/test.1p.html
+   "may/test(1p) — Evaluate expressions"
 
 # Selection Statements
 
@@ -295,9 +347,6 @@ fi
 
 <!--TODO: Need misc/ example for `case` statement -->
 
-[man7-test1p]:
-   https://man7.org/linux/man-pages/man1/test.1p.html
-   "may/test(1p) — Evaluate expressions"
 [w-wildcard-comp]:
    https://en.wikipedia.org/wiki/Wildcard_character#Computing
    "Wikipedia — Wildcard Character # Computing"
