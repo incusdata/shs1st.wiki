@@ -257,9 +257,7 @@ handle_exit() { echo "Terminating" ; echo "NOW"; }
 echo "First echo" ; echo "Last echo"
 ```
 
-A signal can be ignored by setting the command to an empty string We can reset a [**trap**][man7-trap1p] by replacing ‹*command*› with a hyphen (**-**). Subsequent signals will then exhibit their normal behaviour.
-
-&nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; **-** &nbsp; ‹*signal₁*›[ ‹*signal₂*› … ]
+A signal can be ignored by setting the command to an empty string.
 
 ```sh
 #!/usr/bin/env sh
@@ -272,6 +270,10 @@ while [ $count -gt 0 ]; do
 done
 echo "Done"
 ```
+
+We can reset a [**trap**][man7-trap1p] by replacing the ‹*command*› with a hyphen (**-**). Subsequent ‹*signal*›s will then exhibit their normal behaviour.
+
+&nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; **-** &nbsp; ‹*signal₁*›[ ‹*signal₂*› … ]
 
 Probably the most common use of [**trap**][man7-trap1p] is to trap the **EXIT** *pseudo-signal*, where we use the ‹*command*› to perform cleanup tasks like deleting temporary files. To also perform the cleanup if the user were to press ‹Ctrl+C›, we also have to trap the SIGINT (**INT**) signal.
 
