@@ -215,7 +215,7 @@ The **bash** shell also support some *pseudo-signals*, where **EXIT** can be sim
 | **EXIT**&nbsp;(**0**) | Send just before script exits normally, or with [**exit(1p)**][man7-exit1p]. |
 | **RETURN** | Send when a shell function or sourced script terminates. |
 
-The **zsh** shell supports the same pseudo-signals, but does not have and equivalent for \$BASH_COMMAND. It has other [options][man-zshopts] to help facilitate debugging.
+The **zsh** shell supports the same pseudo-signals, but does not have an equivalent for \$BASH_COMMAND. It has other [options][man-zshopts] to help facilitate debugging.
 
 [man7-c-abort]:
    https://man7.org/linux/man-pages/man3/abort.3.html
