@@ -161,6 +161,12 @@ $ [ 3 -ge 1 ] && [ 3 -le 10 ]   ; echo $? #⇒0
 
 The most common mistake is to assume this is some kind of shell language syntax. It simple a *command* taking arguments, returning an *exit code*. The arguments are designed to somewhat resemble a syntax.
 
+Apart from value comparisons, [test][man7-test1p] has several options requiring a single argument. These options ‘test’ the ‘truth’ of their arguments. For example ‘**`-e`** ‹*pathname*›’ tests if ‹*pathname*› exists. There are tests to check if a ‹*pathname*› is a directory, or a normal file, or an executable, or readable, or writeable, etc.
+
+Some of the most useful ‘test’ options are **`-z`** to check if its argument is empty or null, and **`-n`** to check if its argument is *not* empty or null. The argument is most commonly a variable.
+
+An unusual test is ‘**`-t`** ‹*descriptor*› which tests if the file ‹*descriptor*› is a terminal device and is open. Once can use this test to prevent writing terminal escape sequences if the output is redirected or piped, for example.
+
 [man7-test1p]:
    https://man7.org/linux/man-pages/man1/test.1p.html
    "may/test(1p) — Evaluate expressions"
