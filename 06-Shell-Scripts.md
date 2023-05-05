@@ -182,7 +182,7 @@ A statement like **`if`**, treats a ‹*condition*› as TRUE or FALSE, and will
 &nbsp;&nbsp;&nbsp;&nbsp; **`fi`**
 
 * ‹*condition*› &nbsp; ⇒ &nbsp; any ‹*command*›
-* ‹*true-branch*› &nbsp; ⇒ &nbsp; commands to execute if exit code of ‹*command*› is `0`.
+* ‹*true-branch*› &nbsp; ⇒ &nbsp; commands to execute if exit code of ‹*command*› is `0` (logically TRUE, in other words).
 
 ```sh
 $ if true; then echo "TRUE BRANCH"; fi
