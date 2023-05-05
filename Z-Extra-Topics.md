@@ -185,7 +185,7 @@ If you have existing Bash scripts and want to switch to Zsh, it is generally rec
 
 ## Signals
 
-Signals have numerical values, but many tools accept a named value. For example, **INT** (often documented as **SIGINT**), has numerical value **2**. This signal is send to the foreground process when ‹Ctrl+C› is pressed.
+Signals have numerical values, but many tools accept a named value. For example, **INT** (often documented as SIGINT), has numerical value **2**. This signal is send to the foreground process when ‹Ctrl+C› is pressed.
 
 Here is a list of some important POSIX-compliant signals, some of which can be instigated from the terminal keyboard (assuming it is not in [raw mode][w-term-mode]).
 
@@ -194,7 +194,7 @@ Here is a list of some important POSIX-compliant signals, some of which can be i
 |:-------|:------------------------------------------------------------|
 | **ABRT**&nbsp;(6)  | Abort signal from C [**abort(3)**][man7-c-abort] API function. |
 | **ALRM**&nbsp;(14) | Timer signal from C [**alarm(2)**][man7-c-alarm] function. |
-| **CONT**&nbsp;(18) | Continue if stopped with **SIGSTOP** (‹Ctrl+Q›). |
+| **CONT**&nbsp;(18) | Continue if stopped with SIGSTOP (‹Ctrl+Q›). |
 | **HUP**&nbsp;(1)   | Hangup detected on controlling terminal or death of controlling process. |
 | **INT**&nbsp;(2)   | Interrupt from the keyboard with ‹Ctrl+C›. |
 | **KILL**&nbsp;(9)  | Send untrappable termination signal. |
@@ -203,19 +203,19 @@ Here is a list of some important POSIX-compliant signals, some of which can be i
 | **TERM**&nbsp;(15) | Termination signal. |
 | **TSTP**&nbsp;(20) | Stop typed at terminal (‹Ctrl+Z›). |
 
-The command ‘[**kill(1p)**][man7-kill1p] **-l**’ command will list all signals the shell supports by name. Signals like **SIGKILL**, cannot be handled (trapped) in scripts.
+The command ‘[**kill(1p)**][man7-kill1p] **-l**’ command will list all signals the shell supports by name. Signals like SIGKILL, cannot be handled (trapped) in scripts.
 
 The **bash** shell also support some *pseudo-signals*, where **EXIT** can be simulated in a older POSIX-compliant shells with ‘[**trap**][man7-trap1p] … **0**’. Though not explicitly stated, modern POSIX shells do support **EXIT**.
 
 #### Table: Bash Pseudo-Signals
 | signal | description                                                 |
 |:-------|:------------------------------------------------------------|
-| **DEBUG**  | Fires before every command (found in **\$BASH_COMMAND**). |
+| **DEBUG**  | Fires before every command (\$BASH_COMMAND). |
 | **ERR**    | Send when any command exits with non-zero exit code. |
 | **EXIT**&nbsp;(**0**) | Send just before script exits normally, or with [**exit(1p)**][man7-exit1p]. |
 | **RETURN** | Send when a shell function or sourced script terminates. |
 
-The **zsh** shell supports the same pseudo-signals, but does not have and equivalent for **\$BASH_COMMAND**. It has other [options][man-zshopts] to help facilitate debugging.
+The **zsh** shell supports the same pseudo-signals, but does not have and equivalent for \$BASH_COMMAND. It has other [options][man-zshopts] to help facilitate debugging.
 
 [man7-c-abort]:
    https://man7.org/linux/man-pages/man3/abort.3.html
