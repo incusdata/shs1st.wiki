@@ -413,7 +413,7 @@ $ echo "\
 ⇒ dear World!
 ```
 
-Strings (sequence of words) can be continued between heredoc delimiters:
+Strings (sequence of words) can be continued between [here documents][w-heredoc] (heredoc) delimiters:
 
 ```sh
 $ cat << EOF
@@ -423,6 +423,24 @@ $ cat << EOF
 ⇒ Hello, there
 ⇒ dear World!
 ```
+
+As an aside, most shells support *indented* here documents starting with `<<-`. This means that all leading *hard* ‹TAB› characters will be removed. Leading spaces remain. See the example snippets in [indented_heredoc.sh][shs1st-snip-indented_heredoc_sh]. But here is simple example:
+
+```sh
+cat  <<- EOF
+		first line
+		second line
+		EOF
+```
+
+The terminating `EOF` did not have to be indented as well, or could have been indented at a different level 
+
+[w-heredoc]:
+   https://en.wikipedia.org/wiki/Here_document
+   "Wikipedia — Here Documents"
+[shs1st-snip-indented_heredoc_sh]:
+   https://github.com/incusdata/shs1st/tree/main/snip#indented_heredocsh--indented-here-documents 
+   "GitHub — Incus Data / Shell Scripting First / Snippets / indented_heredoc.sh"
 
 # Processes
 

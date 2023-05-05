@@ -203,7 +203,7 @@ Here is a list of some important POSIX-compliant signals, some of which can be i
 | **TERM**&nbsp;(15) | Termination signal. |
 | **TSTP**&nbsp;(20) | Stop typed at terminal (‹Ctrl+Z›). |
 
-The command ‘[**kill(1p)**][man7-kill1p] **-l**’ command will list all signals the shell supports by name. Signals like SIGKILL, cannot be handled (trapped) in scripts.
+The command ‘[**kill**][man7-kill1p] **-l**’ command will list all signals the shell supports by name. Signals like SIGKILL, cannot be handled (trapped) in scripts.
 
 The **bash** shell also support some *pseudo-signals*, where **EXIT** can be simulated in a older POSIX-compliant shells with ‘[**trap**][man7-trap1p] … **0**’. Though not explicitly stated, modern POSIX shells do support **EXIT**.
 
@@ -275,7 +275,7 @@ We can reset a [**trap**][man7-trap1p] by replacing the ‹*command*› with a h
 
 &nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; **-** &nbsp; ‹*signal₁*›[ ‹*signal₂*› … ]
 
-Probably the most common use of [**trap**][man7-trap1p] is to trap the **EXIT** *pseudo-signal*, where we use the ‹*command*› to perform cleanup tasks like deleting temporary files. To also perform the cleanup if the user were to press ‹Ctrl+C›, we also have to trap the SIGINT (**INT**) signal.
+Probably the most common use of [**trap**][man7-trap1p] is to handle the **EXIT** *pseudo-signal*, where we use the ‹*command*› to perform cleanup tasks like deleting temporary files. To also perform the cleanup if the user were to press ‹Ctrl+C›, we also have to trap the **INT** (SIGINT) signal.
 
 ```sh
 #/usr/bin/env sh
