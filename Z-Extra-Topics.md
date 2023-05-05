@@ -398,3 +398,55 @@ This command will apply the changes from `multi-file.patch` to the appropriate f
 [man7-patch1p]:
    https://man7.org/linux/man-pages/man1/patch.1p.html
    "man7/patch(1p) — Apply changes to files"
+
+## Set Command
+
+The POSIX [**set(1p)**][man7-set1p] and **bash**'s [**set**][brm-set] built-in command, have much in common, and is quite complicated. With no options or arguments, [**set**][man7-set1p] will display all environment variables and functions.
+
+&nbsp;&nbsp;&nbsp;&nbsp; **set** &nbsp; [ ‹*options*› ] &nbsp; [ ‹*arg*› &nbsp; … ]
+
+Any ‹*arg*›uments passed to [**set**][man7-set1p], will be assigned to the numbered special variables or *positional parameters*: **\$1**, … , **\$9**. The number of ‹*arg*›uments will be stored in **\$#**. If no ‹*arg*›uments follow ‘[**set**][man7-set1p] **--**’, **\$#** will be set to 0, and the positional parameters will be all unset. See [**getopt_demo.sh**][idgh-shs1st-misc-getopt_demo_sh] where we used ‘[**eval**][man7-eval1p] [**set**][man7-set1p] **--** **"$@"**’ to set the positional parameters.
+
+Here are some common ‹*options*›:
+
+| option   | description                                                     |
+|:--------:|:----------------------------------------------------------------|
+| **-C**   | Prevents output redirection (**>**) from overwriting files. |
+| **-e**   | Causes script to exit when any (non-pipeline) error occurs. |
+| **-f**   | Disables path and filename expansion. |
+| **-n**   | Syntax checks commands (read but do not execute). |
+| **-o**   | Without argument, lists all shell options, else sets shell options. |
+| **+o**   | Expands current shell options as a series of [**set**][man7-set1p] commands. |
+| **-u**   | Fails when referencing unset environment variables. |
+| **-v**   | Writes commands to standard error as it reads them. |
+| **-x**   | Traces (echo's) commands as they are executed. |
+| **--**   | Prevents following ‹*arg*›uments to be treated as ‹*options*›. |
+
+A plus (**+**) instead of a hyphen (**-**) in front of an option, will turn it off.
+
+The **-o** option can take a ‹*shell-opt*›ion as argument. Some of these are equivalent to the options that start with a hyphen; for example: ‘[**set**][man7-set1p] **-o** **verbose**’ is equivalent to ‘[**set**][man7-set1p] **-v**’. Here are some common ‹*shell-opt*›ions:
+
+| option     | description                                                     |
+|:-----------|:----------------------------------------------------------------|
+| **emacs**  | Use Emacs keybindings in command-line editing.     |
+| **ignoreeof** &nbsp; | Prevents interactive shell from exiting with ‹Ctrl+D›.     |
+| **nolog**  | Prevents history logging of function definitions.     |
+| **vi**     | Use Vi keybindings in command-line editing.     |
+| **pipefail** &nbsp; | (Non-POSIX) Like **-e**, but also fails for errors in pipelines. |
+
+[man7-set1p]:
+   https://man7.org/linux/man-pages/man1/set.1p.html
+   "set(1p) — Set or unset options and positional parameters (arguments)"
+[ss64-bash-set]:
+   https://ss64.com/bash/set.html
+   "SS64 — bash / set — Change shell option and set positional parameters (arguments)"
+[brm-set]:
+   https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html
+   "Bash Reference — 4.3.1 The Set Builtin"
+[man7-eval1p]:
+   https://man7.org/linux/man-pages/man1/eval.1p.html
+   "eval(1p) — Construct command by concatenating arguments"
+[idgh-shs1st-misc-getopt_demo_sh]:
+   https://github.com/incusdata/shs1st/tree/main/misc#getopt\_demosh--options-example
+   "GitHub — Incus Data / Shell Script First / misc / getopt\_demo.sh"
+
