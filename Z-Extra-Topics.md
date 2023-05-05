@@ -211,8 +211,8 @@ The **bash** shell also support some *pseudo-signals*, where **EXIT** can be sim
 | signal | description                                                 |
 |:-------|:------------------------------------------------------------|
 | **DEBUG**  | Fires before every command (found in **\$BASH_COMMAND**). |
-| **ERR*     | Send when any command exits with non-zero exit code. |
-| **EXIT**   | Send just before script exits normally, or with [**exit(1p)**][man7-exit1p]. |
+| **ERR**    | Send when any command exits with non-zero exit code. |
+| **EXIT**&nbsp;(**0**) | Send just before script exits normally, or with [**exit(1p)**][man7-exit1p]. |
 | **RETURN** | Send when a shell function or sourced script terminates. |
 
 The **zsh** shell supports the same pseudo-signals, but does not have and equivalent for **\$BASH_COMMAND**. It has other [options][man-zshopts] to help facilitate debugging.
@@ -242,13 +242,38 @@ The [**trap(1p)**][man7-trap1p] command can execute arbitrary ‹*command*›s o
 
 &nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; ‹*command*› &nbsp; ‹*signal₁*›[ ‹*signal₂*› … ]
 
-The ‹*command*› is often enclosed in single quotes, especially if it contains multiple commands separated with semicolons. It can also be a function name, which need only be defined once the ‹*command*› is executed.
+The ‹*command*› is often enclosed in quotes, especially if it contains multiple commands separated with semicolons.
+
+```sh
+trap 'echo "Terminating" ; echo "NOW"' EXIT
+echo "First echo" ; echo "Last echo"
+```
+
+The ‹*command*› can also be a function name, which need only be defined once the ‹*command*› is executed. This is the recommended pattern if multiple commands are involved.
+
+```sh
+trap handle_exit EXIT
+handle_exit() { echo "Terminating" ; echo "NOW"; }
+echo "First echo" ; echo "Last echo"
+```
 
 A signal can be ignored by setting the command to an empty string We can reset a [**trap**][man7-trap1p] by replacing ‹*command*› with a hyphen (**-**). Subsequent signals will then exhibit their normal behaviour.
 
 &nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; **-** &nbsp; ‹*signal₁*›[ ‹*signal₂*› … ]
 
-Probably the most common use of [**trap**][man7-trap1p] is to trap the **EXIT** *pseudo-signal*, where we use the ‹*command*› to perform cleanup tasks like deleting temporary files.
+```sh
+#!/usr/bin/env sh
+trap '' INT                   #← ignore ‹Ctrl+C›.
+
+count=10
+while [ $count -gt 0 ]; do
+   printf "%2d " $count ; sleep 1
+   count=$((count - 1))
+done
+echo "Done"
+```
+
+Probably the most common use of [**trap**][man7-trap1p] is to trap the **EXIT** *pseudo-signal*, where we use the ‹*command*› to perform cleanup tasks like deleting temporary files. To also perform the cleanup if the user were to press ‹Ctrl+C›, we also have to trap the SIGINT (**INT**) signal.
 
 ```sh
 #/usr/bin/env sh
@@ -274,6 +299,47 @@ while [ $count -gt 0 ]; do
    sleep 1
 done
 ```
+
+The **bash** and **zsh** pseudo-signal **ERR** is executed whenever a command in the script returns a non-zero exit code. In **bash**, the offending command is also available in the \$BASH_COMMAND variable, just like it is when handling a **DEBUG** pseudo-signal.
+
+One can use one function to handle multiple signals differently, by passing the function an argument as part of the [**trap**][man7-trap1p]'s ‹*command*›.
+
+```sh
+#!/usr/bin/env sh
+
+handle_signal() {
+   case $1 in
+      INT)
+         echo "SIGINT, Ctrl-C..."
+         exit 1 ;;
+      TERM)
+         echo "SIGTERM, killed..."
+         exit 2 ;;
+      EXIT)
+         echo "SIGTERM, exiting..." ;;
+      HUP)
+         echo "SIGHUP, reloading..."
+         # reload setting/reset script 
+         ;;
+      *) echo "Unexpected signal: $1" ;;
+   esac
+   }
+
+trap 'handle_signal INT'  INT
+trap 'handle_signal TERM' TERM
+trap 'handle_signal EXIT' EXIT 
+trap 'handle_signal HUP'  HUP
+
+count=10
+while [ $count -gt 0 ]; do
+   printf "%-2d: Running... (‹Ctrl+C› exits); " $count
+   printf "send SIGHUP to ‘reload’\n"
+   sleep 1
+   count=$((count - 1))
+done
+```
+
+It would be best to run the above script as a background job in a separate terminal or window. Then it will be easy to find the process ID (‹*pid*›). In another terminal, you can send it signals with ‘[**kill**][man7-kill1p] **-**‹*signal*› ‹*pid*›’.
 
 # Commands
 
