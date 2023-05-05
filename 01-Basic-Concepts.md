@@ -433,7 +433,7 @@ cat  <<- EOF
 		EOF
 ```
 
-The terminating `EOF` did not have to be indented as well, or could have been indented at a different level 
+The terminating `EOF` did not have to be indented as well, or could have been indented at a different level.
 
 [w-heredoc]:
    https://en.wikipedia.org/wiki/Here_document
