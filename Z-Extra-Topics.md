@@ -399,7 +399,7 @@ This command will apply the changes from `multi-file.patch` to the appropriate f
    https://man7.org/linux/man-pages/man1/patch.1p.html
    "man7/patch(1p) — Apply changes to files"
 
-## Set Command
+# [SET][man7-set1p]
 
 The POSIX [**set(1p)**][man7-set1p] and **bash**'s [**set**][brm-set] built-in command, have much in common, and is quite complicated. With no options or arguments, [**set**][man7-set1p] will display all environment variables and functions.
 
