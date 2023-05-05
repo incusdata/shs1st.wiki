@@ -168,41 +168,49 @@ If you have existing Bash scripts and want to switch to Zsh, it is generally rec
 
 # Signals & Traps
 
-[Signals][w-signal] or *interrupts* is a form of [inter-process communication][w-ipc] (IPC), which involves sending a *signal* to a process given a process ID (PID). A process can elect to *handle* any given signal, ignore it, or allow for the system's default handling of the signal.
+[Signals][w-signal] or *interrupts* is a form of [inter-process communication][w-ipc] (IPC), which involves sending a *signal* to a process given a process ID (PID). Signals are often send with the [**kill(1p)**][man7-kill1p] command. A process can elect to *handle* ([**trap**][man7-trap1p] any given signal, ignore it, or allow for the system's default handling of the signal.
 
-Signals have numerical values, but many tools accept a named value, for example **INT** (often documented as **SIGINT**), has numerical value **2**. This signal is send to the foreground process when ‹Ctrl+C› is pressed.
+[w-signal]:
+   https://en.wikipedia.org/wiki/Signal_(IPC)
+   "Wikipedia — Signal (IPC)"
+[man7-kill1p]:
+   https://man7.org/linux/man-pages/man1/kill.1p.html
+   "kill(1p) — Terminate or signal process"
+[man7-trap1p]:
+   https://www.man7.org/linux/man-pages/man1/trap.1p.html
+   "trap(1p) — Trap/Handle signals"
+[w-ipc]:
+   https://en.wikipedia.org/wiki/Inter-process_communication
+   "Wikipedia — Inter-Process Communication"
+
+## Signals
+
+Signals have numerical values, but many tools accept a named value. For example, **INT** (often documented as **SIGINT**), has numerical value **2**. This signal is send to the foreground process when ‹Ctrl+C› is pressed.
 
 Here is a list of some important POSIX-compliant signals, some of which can be instigated from the terminal keyboard (assuming it is not in raw mode).
 
 | signal | description                                                 |
 |:-------|:------------------------------------------------------------|
-| **ABRT** (6)  | Abort signal from C [**abort(3)**][man7-c-abort] API function. |
-| **ALRM** (14) | Timer signal from C [**alarm(2)**][man7-c-alarm] function. |
-| **CONT** (18) | Continue if stopped with **SIGSTOP** (‹Ctrl+Q›). |
-| **HUP** (1)   | Hangup detected on controlling terminal or death of controlling process. |
-| **INT** (2)   | Interrupt from the keyboard with ‹Ctrl+C›. |
-| **QUIT** (3)  | Quit from the keyboard with core dump (‹Ctrl-\\›). |
-| **STOP** (19) | Stop process (‹Ctrl+S›). |
-| **TERM** (15) | Termination signal. |
-| **TSTP** (20) | Stop typed at terminal (‹Ctrl+Z›). |
+| **ABRT**&nbsp;(6)  | Abort signal from C [**abort(3)**][man7-c-abort] API function. |
+| **ALRM**&nbsp;(14) | Timer signal from C [**alarm(2)**][man7-c-alarm] function. |
+| **CONT**&nbsp;(18) | Continue if stopped with **SIGSTOP** (‹Ctrl+Q›). |
+| **HUP**&nbsp;(1)   | Hangup detected on controlling terminal or death of controlling process. |
+| **INT**&nbsp;(2)   | Interrupt from the keyboard with ‹Ctrl+C›. |
+| **QUIT**&nbsp;(3)  | Quit from the keyboard with core dump (‹Ctrl-\\›). |
+| **STOP**&nbsp;(19) | Stop process (‹Ctrl+S›). |
+| **TERM**&nbsp;(15) | Termination signal. |
+| **TSTP**&nbsp;(20) | Stop typed at terminal (‹Ctrl+Z›). |
 
-The command ‘[**kill(1p)**][man7-kill1p] **-l**’ command will list all signals the shell supports by name. Signals like **SIGKILL*, cannot be handled (trapped) in scripts.
+The command ‘[**kill(1p)**][man7-kill1p] **-l**’ command will list all signals the shell supports by name. Signals like **SIGKILL**, cannot be handled (trapped) in scripts.
 
-[w-signal]:
-   https://en.wikipedia.org/wiki/Signal_(IPC)
-   "Wikipedia — Signal (IPC)"
-[w-ipc]:
-   https://en.wikipedia.org/wiki/Inter-process_communication
-   "Wikipedia — Inter-Process Communication"
 [man7-c-abort]:
    https://man7.org/linux/man-pages/man3/abort.3.html
    "abort(3) — <stdlib.h> — Cause abnormal process termination"
 [man7-c-alarm]:
    https://man7.org/linux/man-pages/man2/alarm.2.html 
    "alarm(2) — <unistd.h> — Set an alarm clock for delivery of a signal"
-[man7-kill1p]:
-   https://man7.org/linux/man-pages/man1/kill.1p.html
-   "kill(1p) — Terminate or signal processes"
+
+## Traps
 
 # Commands
 
