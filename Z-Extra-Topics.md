@@ -205,7 +205,7 @@ Here is a list of some important POSIX-compliant signals, some of which can be i
 
 The command ‘[**kill(1p)**][man7-kill1p] **-l**’ command will list all signals the shell supports by name. Signals like **SIGKILL**, cannot be handled (trapped) in scripts.
 
-The **bash** shell also support some *pseudo-signals*, where **EXIT** can be simulated in a POSIX-compliant shell with ‘[**trap**][man7-trap1p] … **0**’.
+The **bash** shell also support some *pseudo-signals*, where **EXIT** can be simulated in a older POSIX-compliant shells with ‘[**trap**][man7-trap1p] … **0**’. Though not explicitly stated, modern POSIX shells do support **EXIT**.
 
 #### Table: Bash Pseudo-Signals
 | signal | description                                                 |
@@ -240,9 +240,40 @@ The **zsh** shell supports the same pseudo-signals, but does not have and equiva
 
 The [**trap(1p)**][man7-trap1p] command can execute arbitrary ‹*command*›s or functions for one or more ‹*signal*›s.
 
-&nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; ‹*command*› &nbsp; ‹*signal₁*›[ ‹*signal₂› … ]
+&nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; ‹*command*› &nbsp; ‹*signal₁*›[ ‹*signal₂*› … ]
 
 The ‹*command*› is often enclosed in single quotes, especially if it contains multiple commands separated with semicolons. It can also be a function name, which need only be defined once the ‹*command*› is executed.
+
+A signal can be ignored by setting the command to an empty string We can reset a [**trap**][man7-trap1p] by replacing ‹*command*› with a hyphen (**-**). Subsequent signals will then exhibit their normal behaviour.
+
+&nbsp;&nbsp;&nbsp;&nbsp; [**trap**][man7-trap1p] &nbsp; **-** &nbsp; ‹*signal₁*›[ ‹*signal₂*› … ]
+
+Probably the most common use of [**trap**][man7-trap1p] is to trap the **EXIT** *pseudo-signal*, where we use the ‹*command*› to perform cleanup tasks like deleting temporary files.
+
+```sh
+#/usr/bin/env sh
+# Create temporary file, use it, and ensure it is deleted
+# when the script exits, or the user pressed ‹Ctrl+C›.
+#
+tmpfile="$(mktemp)"               #← create temporary file.
+trap cleanup EXIT INT             #← trap EXIT (0) and INT.
+
+cleanup () {                      #← cleanup function.
+   printf "\b\bRemoving $tmpfile\n"
+   rm "$tmpfile"
+   trap - EXIT INT                #← disable trap.
+   exit
+   }
+
+echo "Some text" >> "$tmpfile"    #← use temporary file.
+
+count=10                          #← ‘work’ for 10 seconds.
+while [ $count -gt 0 ]; do
+   printf "%2d: %s\n" "$count" "$(cat $tmpfile)"
+   count=$((count - 1))
+   sleep 1
+done
+```
 
 # Commands
 
