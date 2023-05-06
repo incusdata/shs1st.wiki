@@ -194,7 +194,7 @@ $ echo VAR=$VAR               #⇒VAR=123
 > **WARNING** — Care should be taken when defining and setting variables inside
   functions. This can easily create difficult to find bugs in larger scripts.
 
-[Several shells][so-sh-local] *do* support the concept of function-scoped, i.e., *local*, variables; but the syntax is not uniform, nor supported by POSIX at all. If portability is not a major concern, take note hat Almquist shells like **ash**, **dash** support the **`local`** keyword, as do **bash**, **zsh** and some Unix shells.
+[Several shells][so-sh-local] *do* support the concept of function-scoped, i.e., *local*, variables; but the syntax is not uniform, nor supported by POSIX at all. If portability is not a major concern, take note hat Almquist shells like **ash**, **dash** support the [**local**][ss64-local] keyword, as do **bash**, **zsh** and some Unix shells.
 
 ```sh
 $ foo () {
@@ -270,7 +270,7 @@ A ‘[**return**][man7-return1p]’ or ‘**[return][man7-return1p]** ‹*exit-c
 
 ## Standard Output Results
 
-A function can ‘return’ a result by writing it to standard output using commands like [**echo(1p)**][man7-echo1p] or [**printf**][man7-printf1p]. These commands write text to standard output. We can use command substitution to ‘capture’ the standard output of *any* command, including functions.
+A function can ‘return’ a result by writing it to standard output using commands like [**echo(1p)**][man7-echo1p] or [**printf(1p)**][man7-printf1p]. These commands write text to standard output. We can use command substitution to ‘capture’ the standard output of *any* command, including functions.
 
 ```sh
 $ demo() { echo "A RESULT"; }
@@ -300,7 +300,7 @@ $ demo() { MY_VAR="A RESULT"; }   #←create `MY_VAR`.
 $ demo; echo "Result: $MY_VAR"    #⇒Result: A RESULT
 ```
 
-A function can even **`export`** a variable. Again: this has limited use and can create problems in larger scripts.
+A function can even [**export**][man7-export1p] a variable. Again: this has limited use and can create problems in larger scripts.
 
 You can also decide to pass the name of a variable to a function. The function can then store its result in the variable named. For this to work in POSIX-compliant shells, we need the rather unsafe [**eval**][man7-eval1p] command.
 
