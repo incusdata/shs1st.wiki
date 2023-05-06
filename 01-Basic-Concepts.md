@@ -567,7 +567,7 @@ The [**test(1p)** command's][man7-test1p] primary purpose is to produce exit cod
 
 The operators and their arguments will result in an exit code, which will either be **0**, if the expression is considered to be ‘TRUE’, or **1** otherwise, which then logically means ‘FALSE’. Here are some common ‘operators’ where we also show the exit code (**\$?**):
 
- * **-e** ‹*file/dir*› &nbsp; — &nbsp; checks if a file or directory file exists.
+ * **-e** ‹*file/dir*› &nbsp; $Rightarrow$ &nbsp; checks if a file or directory file exists.
 
    ```sh
    $ test -e /etc/passwd && echo "$?: File exists"
