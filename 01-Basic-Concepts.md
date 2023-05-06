@@ -285,28 +285,28 @@ There are several types of shell expansion, including above-mentioned pathname e
 
 Most types of shell expansions are POSIX-compatible and can be used in any POSIX-compliant shell. For example:
 
- * **Pathname expansion**  
-   Expands [wildcards][w-glob] like `*` and `?` into a list of matching filenames. Some shells also support character classes with `[`‹*chars*›`]`.
+ * **Pathname expansion**<br/>
+   Expands [wildcards][w-glob] like ‘__*__’ and ‘__?__’ into a list of matching filenames. Some shells also support character classes with ‘**[**‹*chars*›**]**’.
 
- * **Tilde expansion**  
-   Expands `~` (tilde) into the current user's home directory. Use `$HOME` in scripts!
+ * **Tilde expansion**<br/>
+   Expands **~** (tilde) into the current user's home directory. Use **\$HOME** in scripts!
 
- * **Variable expansion**  
-   Either with `$`‹*var*›, or `${`‹*var*›`}`, or `${`‹*var*›‹*operator*›‹*value*›`}`, where the ‹*operator*› are from a set of characters like: `=`, and `:` (or a combination).
+ * **Variable expansion**<br/>
+   Either with ‘**\$**‹*var*›’, or ‘**\${**‹*var*›**}**’, or **\${**‹*var*›‹*operator*›‹*value*›**}**’, where the ‹*operator*› are from a set of characters like: ‘**=**’, and ‘**:**’ (or a combination).
 
- * **Command substitution**  
-   Allows you to embed the standard output of a command within an argument, by enclosing it in `$()`.
+ * **Command substitution**<br/>
+   Allows you to embed the standard output of a command within an argument, by enclosing it in ‘**\$()**’.
 
- * **Arithmetic expansion**  
-   POSIX shells support arithmetic with: **`$((`** ‹*expr*› **`))`**.
+ * **Arithmetic expansion**<br/>
+   POSIX shells support arithmetic with: ‘**\$((** ‹*expr*› **))**’.
 
 Bash also includes some expansions that are specific to it and not part of the POSIX standard. For example:
 
- * Brace expansion generates strings from patterns containing braces `{}`.
- * Indirect variable expansion using `${!`‹*word*›`}`.
- * Positional parameters beyond `$9` using `${`‹*num*›`}`.
+ * Brace expansion generates strings from patterns containing braces **{**…**}**.
+ * Indirect variable expansion using ‘**\${!**‹*word*›**}**’.
+ * Positional parameters beyond **\$9** using ‘**\${**‹*num*›**}**’.
 
-The **`*`** (asterisk) will expand in a list of file and directory names in the current directory, for example. The **`echo`** command below, will not see the **`*`** — only a list of arguments, which was the result of shell expansions *before* **`echo`** was called:
+The ‘__*__’ (asterisk) character will expand in a list of file and directory names in the current directory, for example. The [**echo**][man7-echo1] command below, will not see the ‘__*__’ — only a list of arguments, which was the result of shell expansions *before* [**echo**][man7-echo1] was called:
 
 ```sh
 $ echo *                    #⇒‹list of files› (& directories)
