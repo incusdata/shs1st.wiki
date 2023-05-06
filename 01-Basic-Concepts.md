@@ -185,9 +185,9 @@ On modern macOS (a [BSD][w-bsd] UNIX derivative), the default shell is the [Z Sh
 
 ## Default Login Shell
 
-The default *login* shell for a user is the last entry of the user's ‘record’ in the `/etc/passwd` file. This can be edited to change the default login shell, but it would be safer to use the [**`chsh`** command][man7-chsh1] (if available).
+The default *login* shell for a user is the last entry of the user's ‘record’ in the **/etc/passwd** file. This can be edited to change the default login shell, but it would be safer to use the [**chsh** command][man7-chsh1] (if available).
 
-The user's login shell is maintained in the `SHELL` environment variable. It is not necessarily the same as the [system shell](#system-shell). It is also not necessarily the same [shell executing](#script-shell) a script. The *current* interactive shell's name, should be in **`$0`**.
+The user's login shell is maintained in the **SHELL** environment variable. It is not necessarily the same as the [system shell](#system-shell). It is also not necessarily the same [shell executing](#script-shell) a script. The *current* interactive shell's name, should be in **$0**.
 
 ```sh
 $ echo $SHELL                    #←user's login shell.
@@ -196,7 +196,7 @@ $ echo "$(which $0)"             #←get full path.
 $ grep "$(whoami)" /etc/passwd   #←login shell in passwd file.
 ```
 
-> **NOTE** — In this context, the `$0` variable is only useful on the command-line. In a script, it will contain the name of the script.
+> **NOTE** — In this context, the **$0** variable is only useful on the command-line. In a script, it will contain the name of the script.
 
 [w-linux-distro]:
    https://en.wikipedia.org/wiki/Linux_distribution
@@ -228,19 +228,19 @@ $ grep "$(whoami)" /etc/passwd   #←login shell in passwd file.
 
 ## System Shell
 
-The *system* default shell will be aliased as **`sh`**. In Debian and derivative systems, this will be aliased to the [**`dash`** shell][w-dash]. On other distributions, the **`sh`** alias may simply point to the **`bash`** executable. To see the alias on your distribution, try:
+The *system* default shell will be aliased as **sh**. In Debian and derivative systems, this will be aliased to the [**dash** shell][w-dash]. On other distributions, the **sh** alias may simply point to the **bash** executable. To see the alias on your distribution, try:
 
 ```sh
 $ ls -l $(which sh)
 ```
 
-When bash is executed with the name `sh`, it will operate in [POSIX mode][bash-man-posix-mode]. This means that it will not allow non-POSIX syntax.
+When **bash** is executed with the name **sh**, it will operate in [POSIX mode][bash-man-posix-mode]. This means that it will not allow non-POSIX syntax.
 
-In general then, if you run scripts with **`sh`**, it will be interpreted using POSIX-compliant rules; any shell extensions used, will cause errors.
+In general then, if you run scripts with **sh**, it will be interpreted using POSIX-compliant rules; any shell extensions used, will cause errors.
 
- * **`sh`** ‹*script*›
+ * **sh** ‹*script*›
 
-This will also be true if a) the script is executable, and b) has a `#!/usr/bin/sh` in the [shebang][w-shebang] (hash-bang) line, and c) is executed as a ‹*command*› and not as an argument to a shell.
+This will also be true if a) the script is executable, and b) has a **#!/usr/bin/sh** in the [shebang][w-shebang] (hash-bang) line, and c) is executed as a ‹*command*› and not as an argument to a shell.
 
 ## Script Shell
 
@@ -249,13 +249,13 @@ The shell interpreting a script, is not necessarily the [system shell](#system-s
  * the shell specified in the [shebang][w-shebang] line, or
  * the shell to which the script was passed as argument.
 
-The special **`$$`** variable contains the shell's process ID (PID), and the [`/proc/‹PID›`][lkd-procfs-pid] pseudo file-system contains information relevant to the proccess. This means that we can read the `exe` entry to get the shell executable name, which also works well in a script.
+The special **$$** variable contains the shell's process ID (PID), and the [**/proc/**‹PID›][lkd-procfs-pid] pseudo file-system contains information relevant to the process. This means that we can read the **exe** entry to get the shell executable name, which also works well in a script.
 
 ```sh
 $ readlink -f /proc/$$/exe
 ```
 
-See the [`whichshell.sh`][idgh-shs1st-whichshell_sh] script for examples obtaining the various shells.
+See the [**whichshell.sh**][idgh-shs1st-whichshell_sh] script for examples obtaining the various shells.
 
 [w-dash]:
    https://en.wikipedia.org/wiki/Almquist_shell#Dash
