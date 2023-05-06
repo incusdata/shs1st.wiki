@@ -64,11 +64,11 @@ Function names (‹*ident*›ifiers) are only available in the current shell's e
 
 # Removing Functions
 
-A function can be removed from the environment, just like a variable, with the [**`unset`** built-in][man7-unset1p]. This will not work if a variable with the same name exists — only the variable will be removed. This is **bash**-specific behaviour. POSIX shells, including **bash**, all support the `-f` option.
+A function can be removed from the environment, just like a variable, with the [**unset** built-in][man7-unset1p]. This will not work if a variable with the same name exists — only the variable will be removed. This is **bash**-specific behaviour. POSIX shells, including **bash**, all support the `-f` option.
 
-* **`unset`** `-f` ‹*ident*›
+* [**unset**][man7-unset1p] `-f` ‹*ident*›
 
-> **IMPORANT** — In **zsh**, you *have* to use ‘`unset -f` ‹*ident*›’ to remove the function; otherwise is will have no effect.
+> **IMPORANT** — In **zsh**, you *have* to use ‘[**unset**][man7-unset1p] `-f` ‹*ident*›’ to remove the function; otherwise is will have no effect.
 
 It is not common to remove functions, but you may find a need for this.
 
@@ -79,9 +79,9 @@ It is not common to remove functions, but you may find a need for this.
 
 # Function Reuse
 
-A script containing functions can be sourced with **`.`** or **`source`** — keeping in mind that **`source`** is not defined in the POSIX standard. This way you can create a function ‘library’, which can be sourced by different scripts.
+A script containing functions can be sourced with ‘**.**’ ([**dot(1p)**][man7-dot1p]) or [**source**][ss64-source] commands — keeping in mind that [**source**][ss64-source] is not defined in the POSIX standard. This way you can create a function ‘library’, which can be sourced by different scripts.
 
-##### **`libgreet.sh`**
+##### libgreet.sh
 
 ```sh
 # function ‘library’ script. no shebang/hash-bang line.
@@ -101,7 +101,7 @@ termtitle() {
    }
 ```
 
-The `libgreet.sh` file can be sourced on the command-line. That will make those functions defined in the script available to call. The `libgreet.sh` is assumed to be in the current directory. The example session below loads the ‘library’, calls a function, and finally removes all functions. It is not common to immediately remove sourced functions, but we did not want to pollute your environment unnecessarily.
+The [**libgreet.sh**](#libgreetsh) file can be sourced on the command-line. That will make those functions defined in the script available to call. The [**libgreet.sh**](#libgreetsh) script is assumed to be in the current directory. The example session below loads the ‘library’, calls a function, and finally removes all functions. It is not common to immediately remove sourced functions, but we did not want to pollute your environment unnecessarily.
 
 ```sh
 $ . ./libgreet.sh           #←or: `source ./libgreet.h`
@@ -110,7 +110,7 @@ $ greet MOON                #⇒Hello, MOON!
 $ for f in greet cursorbar termtitle; do unset -f "$f"; done
 ```
 
-If you set the executable bit on a function library like `libgreet.sh`, and ensure it can be found via the `PATH` environment variable; you can use [**`command(1p)`**][man7-command1p] with its `-v` option, together with **`.`**, to conveniently source scripts:
+If you set the executable bit on a function library like [**libgreet.sh**](#libgreetsh), and ensure it can be found via the **PATH** environment variable; you can use [**command(1p)**][man7-command1p] with its `-v` option, together with **`.`**, to conveniently source scripts:
 
 ```sh
 $ chmod a+x $HOME/work/scripts/libgreet.sh
@@ -123,13 +123,19 @@ $ greet WORLD
 
 Sourcing scripts containing functions as above, works just as well in a script.
 
+[man7-dot1p]:
+   https://man7.org/linux/man-pages/man1/dot.1p.html
+   "dot(1p) — . — Execute commands in the current environment"
+[ss64-source]:
+   https://ss64.com/bash/source.html
+   ". ‖ source — Read and execute commands in the current shell context"
 [man7-command1p]:
    https://man7.org/linux/man-pages/man1/command.1p.html
    "man7/command(1p) — Execute a simple command"
 
 ## Function Exports
 
-Only **bash** supports exporting a function in non-POSIX mode. This is generally not considered a good idea. If a function is `export`ed, (with the `-f` option), it will be available in the environments of sub-shells, or other child processes.
+Only **bash** supports exporting a function in non-POSIX mode. This is generally not considered a good idea. If a function is [**export**][man7-export1p]ed, (with the `-f` option), it will be available in the environments of sub-shells, or other child processes.
 
 ```sh
 $ bash                     #¬ensure we are running bash.
@@ -139,6 +145,10 @@ $ env | grep 'greet'       #⇒ … greet() …
 $ bash ; greet ; exit      #←greet available in subshell.
 $ exit                     #←back to original shell.
 ```
+
+[man7-export1p]:
+   https://man7.org/linux/man-pages/man1/export.1p.html
+   "export(1p) — Set the export attribute for variables"
 
 # Function Arguments
 
@@ -169,7 +179,7 @@ As you can see, calling `demo` is indistinguishable from calling other ‹*comma
 
 # Local Variables
 
-Since the shell command language uses [dynamic scope][w-scope-dyn], it has no concept of ‘block scopes’ or ‘nested scopes’. Defining a variable inside a function body, will make that variable available to all commands following a call to the function. A function may even `export` a variable.
+Since the shell command language uses [dynamic scope][w-scope-dyn], it has no concept of ‘block scopes’ or ‘nested scopes’. Defining a variable inside a function body, will make that variable available to all commands following a call to the function. A function may even [**export**][man7-export1p] a variable.
 
 ```sh
 $ echo $VAR                   #⇒
@@ -292,7 +302,7 @@ $ demo; echo "Result: $MY_VAR"    #⇒Result: A RESULT
 
 A function can even **`export`** a variable. Again: this has limited use and can create problems in larger scripts.
 
-You can also decide to pass the name of a variable to a function. The function can then store its result in the variable named. For this to work in POSIX-compliant shells, we need the rather unsafe [**`eval`**][man7-eval1p] command.
+You can also decide to pass the name of a variable to a function. The function can then store its result in the variable named. For this to work in POSIX-compliant shells, we need the rather unsafe [**eval**][man7-eval1p] command.
 
 ```sh
 #!/usr/bin/env sh
@@ -343,7 +353,7 @@ Note that you can pass multiple arguments to [**eval**][man7-eval1p].
 
 ## Exit in Function
 
-It is possible to terminate a script by calling the **`exit`** command; either with a simple ‘**`exit`**’, or with ‘**`exit`** ‹*exit-code*›’. The script will then terminate, and its exit code will be either the exit code of the previous command, or ‹*exit-code*› if the second variant is used.
+It is possible to terminate a script by calling the [**exit(1p)**][man7-exit1p] command; either with a simple ‘[**exit**][man7-exit1p]’, or with ‘[**exit**][man7-exit1p] ‹*exit-code*›’. The script will then terminate, and its exit code will be either the exit code of the previous command, or ‹*exit-code*› if the second variant is used.
 
 ```sh
 #!/usr/bin/env sh
@@ -353,3 +363,8 @@ echo "Before func_exit call ($?)"
 func_exit                           #←call function.
 echo "After func_exit call ($?)"    #←never reached.
 ```
+
+[man7-exit1p]:
+   https://man7.org/linux/man-pages/man1/exit.1p.html
+   "exit(1p) — Cause the shell or script to exit"
+
