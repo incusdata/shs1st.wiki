@@ -356,8 +356,8 @@ $ echo \| \; \> \< \( \) \$ \\ \" \'
 
 Shells provide two forms of quoting:
 
- * **single quote delimiters** &nbsp; ⇒ &nbsp; **`' ... '`**
- * **double quote delimiters** &nbsp; ⇒ &nbsp; **`" ... "`**
+ * **single quote delimiters** &nbsp;$\Rightarrow$&nbsp; **`' ... '`**
+ * **double quote delimiters** &nbsp;$\Rightarrow$&nbsp; **`" ... "`**
 
 > **NOTE** — Sometimes these are called *strings*, because we often need spaces as part of an argument, and will then often quote the argument because ‹SP› is a special character.
 
@@ -487,12 +487,15 @@ Processes do not necessarily have to be ‘connected’, or have access to, a te
 
 Job control commands include [**fg**][man7-fg1p], [**bg**][man7-bg1p] and [**jobs**][man7-jobs1p].
 
-If the parent process of a set of background processes terminate, all background processes for the shell session, will be send a ‘hangup’ signal (`SIGHUP`), which by default means, they will terminate. The [**`nohup`**][man7-nohup1] can run background processes which will not be send this signal. The **`disown`** shell built-in can remove a job from the list of background jobs.
+If the parent process of a set of background processes terminate, all background processes for the shell session, will be send a ‘hangup’ signal (SIGHUP), which by default means, they will terminate. The [**nohup**][man7-nohup1] can run background processes which will not be send this signal. The [**disown**][ss64-jobs] shell built-in can remove a job from the list of background jobs.
 
 Any process can ‘spawn’ a child processes, which inherits a copy of the parent's environment, the file descriptors for the standard I/O handles, and the current working directory. It is possible on UNIX and Linux, to ‘fork’ the current process (make a copy of itself in memory). The ‘forked’ copy can then, for example, use [**exec(1p)**][man7-exec1p] to replace itself with another process.
 
 Child processes that are still running when a parent process has already terminated, are called *zombies*. This is unusual, and definitely not desirable.
 
+[ss64-jobs]:
+   https://ss64.com/bash/syntax-jobs.html
+   "SS64 — Bash / Jobs"
 [man7-nice1]:
    https://man7.org/linux/man-pages/man1/nice.1.html
    "man7/Linux — nice(1) — Run a program with modified scheduling priority"
@@ -544,13 +547,13 @@ An exit code of **0**, is normally return on ‘successful completion’; and an
 
 By default a shell running a script, will return the exit code of the last command. The [**exit(1p)**][man7-exit1p] built-in command, can be used in one of two forms:
 
- * [**exit**][man7-exit1p] &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script immediately; returning the exit code of the last prior command;
- * [**exit**][man7-exit1p] ‹*exit-code*› &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script immediately; returning the ‹*exit-code*› argument.
+ * [**exit**][man7-exit1p] &nbsp;$\Rightarrow$&nbsp; terminate script immediately; returning the exit code of the last prior command;
+ * [**exit**][man7-exit1p] ‹*exit-code*› &nbsp;$\Rightarrow$&nbsp; terminate script immediately; returning the ‹*exit-code*› argument.
 
 If the script containing an [**exit**][man7-exit1p] command is *sourced*, it will also terminate the shell, even if it is an interactive shell. If that is a possibility, then one can put the [**exit**][man7-exit1p] command in a *sub-shell* (at the expense of efficiency).
  
- * **(**[**exit**][man7-exit1p]**)** &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script from sub-shell; which returns exit code of last command before **`exit`**.
- * **(**[**exit**][man7-exit1p] ‹*exit-code*›**)** &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script from sub-shell; which returns the ‹*exit-code*› argument.
+ * **(**[**exit**][man7-exit1p]**)** &nbsp;$\Rightarrow$&nbsp; terminate script from sub-shell; which returns exit code of last command before **`exit`**.
+ * **(**[**exit**][man7-exit1p] ‹*exit-code*›**)** &nbsp;$\Rightarrow$&nbsp; terminate script from sub-shell; which returns the ‹*exit-code*› argument.
 
 See [**exitcode.sh**][idgh-shs1st-exitcode-sh] for an example script.
 
@@ -707,9 +710,9 @@ A shell will wait for commands in subshells to complete before it continues with
 
 Background processes, or *jobs*, are child processes that are *asynchronously*  running in the background. A background job relinquishes control of the keyboard. The shell do not wait for them to complete. A background process can be created with:
 
- * ‹command› **&** &nbsp; ⇒ &nbsp; run ‹*command*› in the background.
- * [**nohup**][man7-nohup1p] ‹command› **&** &nbsp; ⇒ &nbsp; run ‹*command*› in the background, but will not terminate when the parent process terminates.
- * ‹Ctrl-Z› &nbsp; ⇒ &nbsp; suspend a foreground process in the background.
+ * ‹command› **&** &nbsp;$\Rightarrow$&nbsp; run ‹*command*› in the background.
+ * [**nohup**][man7-nohup1p] ‹command› **&** &nbsp;$\Rightarrow$&nbsp; run ‹*command*› in the background, but will not terminate when the parent process terminates.
+ * ‹Ctrl-Z› &nbsp;$\Rightarrow$&nbsp; suspend a foreground process in the background.
 
 The [**nohup(1p)** command][man7-nohup1p] will have two effects:
 
@@ -722,11 +725,11 @@ A [subshell](#subshells) can be placed in the background, but not functions (sin
 
 Other commands that affect jobs are:
 
- * [**jobs(1p)**][man7-jobs1p] &nbsp; ⇒ &nbsp; list background jobs.
- * [**fg(1p)**][man7-fg1p] &nbsp; ⇒ &nbsp; bring background job to foreground.
- * [**bg(1p)**][man7-bg1p] &nbsp; ⇒ &nbsp; resume a stopped job in background.
- * [**kill(1p)**][man7-kill1p] &nbsp; ⇒ &nbsp; send signal to background process.
- * [**wait(1p)**][man7-wait1p] &nbsp; ⇒ &nbsp; wait for background process to complete.
+ * [**jobs(1p)**][man7-jobs1p] &nbsp;$\Rightarrow$&nbsp; list background jobs.
+ * [**fg(1p)**][man7-fg1p] &nbsp;$\Rightarrow$&nbsp; bring background job to foreground.
+ * [**bg(1p)**][man7-bg1p] &nbsp;$\Rightarrow$&nbsp; resume a stopped job in background.
+ * [**kill(1p)**][man7-kill1p] &nbsp;$\Rightarrow$&nbsp; send signal to background process.
+ * [**wait(1p)**][man7-wait1p] &nbsp;$\Rightarrow$&nbsp; wait for background process to complete.
 
 [man7-diff1p]:
    https://man7.org/linux/man-pages/man1/diff.1p.html
