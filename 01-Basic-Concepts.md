@@ -576,30 +576,30 @@ The operators and their arguments will result in an exit code, which will either
  * **-f** ‹*file*› &nbsp; $\Rightarrow$ &nbsp; Checks if file exists and is a regular file.
 
    ```sh
-   $ test -f /etc/passwd && echo "$? &nbsp; $\Rightarrow$ &nbsp; Regular file"
+   $ test -f /etc/passwd && echo "$? — Regular file"
    ```
 
  * **-d** ‹*dir*›e &nbsp; $\Rightarrow$ &nbsp; checks if ‹*dir*›rectory exists and is a directory.
 
    ```sh
-   $ test -d /etc && echo "$? &nbsp; $\Rightarrow$ &nbsp; Directory exists"
+   $ test -d /etc && echo "$? — Directory exists"
    ```
 
  * **-r** ‹*file*› &nbsp; $\Rightarrow$ &nbsp; checks if ‹*file*› exists and is readable.
 
     ```sh
-    $ test -r /etc/passwd && echo "$? &nbsp; $\Rightarrow$ &nbsp; File is readable"
+    $ test -r /etc/passwd && echo "$? — File is readable"
     ```
  * **-w** ‹*file*› &nbsp; $\Rightarrow$ &nbsp; checks if ‹*file*› exists and is writeable.
 
     ```sh
-    *  test -w /tmp && echo "$? &nbsp; $\Rightarrow$ &nbsp; Directory is writable"
+    *  test -w /tmp && echo "$? — Directory is writable"
     ```
 
  * **-x** ‹*file*› &nbsp; $\Rightarrow$ &nbsp; checks if ‹*file*› exists and is executable.
 
     ```sh
-    $ test -x /bin/sh && echo "$? &nbsp; $\Rightarrow$ &nbsp; File is executable"
+    $ test -x /bin/sh && echo "$? — File is executable"
     ```
 
  * ‹*string₁*› **=** ‹*string₂*› &nbsp; $\Rightarrow$ &nbsp; compares *strings* for equality.
@@ -611,7 +611,7 @@ The operators and their arguments will result in an exit code, which will either
  * ‹*string₁*› **!=** ‹*string₂*› &nbsp; $\Rightarrow$ &nbsp; compares *strings* for inequality.
 
     ```sh
-    $ test "hello" != "world" && echo "$? &nbsp; $\Rightarrow$ &nbsp; Strings are not equal"
+    $ test "hello" != "world" && echo "$? — Strings are not equal"
     ```
 
 Note that [**test**][man7-test1p] does not provide a way to check if strings are greater or smaller (no *ordering* operators). The following command-line examples focus on the exit codes only:
