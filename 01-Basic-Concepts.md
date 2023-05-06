@@ -573,45 +573,45 @@ The operators and their arguments will result in an exit code, which will either
    $ test -e /etc/passwd && echo "$?: File exists"
    ```
 
- * **-f** ‹*file*› &nbsp;—&nbsp; Checks if file exists and is a regular file.
+ * **-f** ‹*file*› &nbsp; $\Rightarrow$ &nbsp; Checks if file exists and is a regular file.
 
    ```sh
-   $ test -f /etc/passwd && echo "$? &nbsp;—&nbsp; Regular file"
+   $ test -f /etc/passwd && echo "$? &nbsp; $\Rightarrow$ &nbsp; Regular file"
    ```
 
- * **-d** ‹*dir*›e &nbsp;—&nbsp; checks if ‹*dir*›rectory exists and is a directory.
+ * **-d** ‹*dir*›e &nbsp; $\Rightarrow$ &nbsp; checks if ‹*dir*›rectory exists and is a directory.
 
    ```sh
-   $ test -d /etc && echo "$? &nbsp;—&nbsp; Directory exists"
+   $ test -d /etc && echo "$? &nbsp; $\Rightarrow$ &nbsp; Directory exists"
    ```
 
- * **-r** ‹*file*› &nbsp;—&nbsp; checks if ‹*file*› exists and is readable.
+ * **-r** ‹*file*› &nbsp; $\Rightarrow$ &nbsp; checks if ‹*file*› exists and is readable.
 
     ```sh
-    $ test -r /etc/passwd && echo "$? &nbsp;—&nbsp; File is readable"
+    $ test -r /etc/passwd && echo "$? &nbsp; $\Rightarrow$ &nbsp; File is readable"
     ```
- * **-w** ‹*file*› &nbsp;—&nbsp; checks if ‹*file*› exists and is writeable.
+ * **-w** ‹*file*› &nbsp; $\Rightarrow$ &nbsp; checks if ‹*file*› exists and is writeable.
 
     ```sh
-    *  test -w /tmp && echo "$? &nbsp;—&nbsp; Directory is writable"
-    ```
-
- * **-x** ‹*file*› &nbsp;—&nbsp; checks if ‹*file*› exists and is executable.
-
-    ```sh
-    $ test -x /bin/sh && echo "$? &nbsp;—&nbsp; File is executable"
+    *  test -w /tmp && echo "$? &nbsp; $\Rightarrow$ &nbsp; Directory is writable"
     ```
 
- * ‹*string₁*› **=** ‹*string₂*› &nbsp;—&nbsp; compares *strings* for equality.
+ * **-x** ‹*file*› &nbsp; $\Rightarrow$ &nbsp; checks if ‹*file*› exists and is executable.
 
     ```sh
-    $ test "hello" = "hello" && echo "$? &nbsp;—&nbsp; Strings are equal"
+    $ test -x /bin/sh && echo "$? &nbsp; $\Rightarrow$ &nbsp; File is executable"
     ```
 
- * ‹*string₁*› **!=** ‹*string₂*› &nbsp;—&nbsp; compares *strings* for inequality.
+ * ‹*string₁*› **=** ‹*string₂*› &nbsp; $\Rightarrow$ &nbsp; compares *strings* for equality.
 
     ```sh
-    $ test "hello" != "world" && echo "$? &nbsp;—&nbsp; Strings are not equal"
+    $ test "hello" = "hello" && echo "$? &nbsp; $\Rightarrow$ &nbsp; Strings are equal"
+    ```
+
+ * ‹*string₁*› **!=** ‹*string₂*› &nbsp; $\Rightarrow$ &nbsp; compares *strings* for inequality.
+
+    ```sh
+    $ test "hello" != "world" && echo "$? &nbsp; $\Rightarrow$ &nbsp; Strings are not equal"
     ```
 
 Note that [**test**][man7-test1p] does not provide a way to check if strings are greater or smaller (no *ordering* operators). The following command-line examples focus on the exit codes only:
