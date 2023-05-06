@@ -313,7 +313,7 @@ $ echo *                    #⇒‹list of files› (& directories)
 $ echo ABC * DEF            #→ABC ‹list of files› DEF
 ```
 
-Variable expansions involving the dollar sign (**`$`**), are discussed [elsewhere][idgh-wiki-concepts-varexp].
+Variable expansions involving the dollar sign (**\$**), are discussed [elsewhere][idgh-wiki-concepts-varexp].
 
 [w-glob]:
    https://en.wikipedia.org/wiki/Glob_(programming)
@@ -333,13 +333,17 @@ Shells define some meta-characters or *special characters*, which have syntactic
  * ` *  ?  [  ]  #  ~  =  %` &nbsp; ← &nbsp; may depend on context to be special.
  * ` { } ` &nbsp; ← &nbsp; may sometimes be necessary to quote or escape.
 
-Where `‹SP›` is ASCII space, `‹HT›` is ASCII horizontal tab, sometimes shown as ‹TAB›, and `‹LF›` is ASCII linefeed, sometimes called *newline* and shown as ‹NL›.
+Where `‹SP›` is [ASCII][w-ascii] space, `‹HT›` is ASCII horizontal tab, sometimes shown as ‹TAB›, and `‹LF›` is ASCII linefeed, sometimes called *newline* and shown as ‹NL›.
 
-See [`misc/special_chars.sh`][idgh-shs1st-misc-special_chars_sh] for an example script that uses all the options below to render these special characters.
+See [**special_chars.sh**][idgh-shs1st-misc-special_chars_sh] for an example script that uses all the options below to render these special characters.
+
+[w-ascii]:
+   https://en.wikipedia.org/wiki/ASCII
+   "Wikipedia — ASCII"
 
 ### Escaping
 
-The backslash (**`\`**) is a special character, which in a shell means ‘escape character’. If you place a backslash before any of the above special characters, the character will lose its ‘special’ meaning — it has been ‘escaped’. For a backslash to lose its meaning we need two backslashes: `\\`.
+The backslash (**\\**) is a special character, which in a shell means ‘escape character’. If you place a backslash before any of the above special characters, the character will lose its ‘special’ meaning — it has been ‘escaped’. For a backslash to lose its meaning we need two backslashes: ‘**\\\\**’.
 
 ```sh
 $ echo \"Hello\ there\",\ World!
