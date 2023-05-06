@@ -318,6 +318,8 @@ varname=realvar
 eval echo "$varname = \${$varname}"
 ```
 
+Note that you can pass multiple arguments to [**eval**][man7-eval1p].
+
 [man7-eval1p]:
    https://man7.org/linux/man-pages/man1/eval.1p.html
    "eval(1p) — Construct command by concatenating arguments"
