@@ -397,7 +397,7 @@ A command is not necessarily complete when you press the ‹CR› key; it can be
 
 ### Explicit Command Continuation
 
-A command can be continued on the next physical screen line, by ending it with a backslash and newline (linefeed) sequence (‹LF› or ‹NL›). This sequence will effectively be deleted during parsing. Your shell will display a continuation prompt, which in bash, comes from the `PS2` variable, which is commonly just: `> `.
+A command can be continued on the next physical screen line, by ending it with a backslash and newline (linefeed) sequence (‹LF› or ‹NL›). This sequence will effectively be deleted during parsing. Your shell will display a continuation prompt, which in bash, comes from the **PS2** variable, which is commonly just: ‘**>**␣’ (greater-than and ‹SP›ace).
 
 ```sh
 $ echo "|abc\
@@ -406,7 +406,23 @@ $ echo "|abc\
 
 ### Compound Statement Continuations
 
-The shell will recognise when you, for example, started an `if` statement, and have not yet entered the closing `fi` keyword. Interactively, you will see the continuation prompt on the next line after you pressed ‹CR›. This continuation also applies to: `for`, `while`, `case`, and `until`.
+The shell will recognise when you, for example, started an [**if**][ss64-if] statement, and have not yet entered the closing [**fi**][ss64-if] keyword. Interactively, you will see the continuation prompt on the next line after you pressed ‹CR›. This continuation also applies to: [**for**][ss64-for], [**while**][ss64-while], [**until**][ss64-until], and [**case**][ss64-case].
+
+[ss64-if]:
+   https://ss64.com/bash/if.html
+   "SS64 — Bash / if — Conditionally perform commands when a condition is true"
+[ss64-for]:
+   https://ss64.com/bash/for.html
+   "SS64 — Bash / for — Repeat commands for each item in a list"
+[ss64-while]:
+   https://ss64.com/bash/while.html
+   "SS64 — Bash / while — Repeat command while a condition is true" 
+[ss64-until]:
+   https://ss64.com/bash/until.html
+   "SS64 — Bash / until — Repeat command until a condition is false" 
+[ss64-case]:
+   https://ss64.com/bash/case.html
+   "SS64 — Bash / case — Conditionally perform commands based on pattern matching"
 
 ### Delimiter Continuation
 
