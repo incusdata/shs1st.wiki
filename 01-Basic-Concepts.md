@@ -14,16 +14,16 @@ Some important configurable [control keys][w-ctrl-keys] that your terminal and/o
 
 | key  | description |
 | :--: | :---------- |
-| ‹Ctrl›+‹C› | `^C` Sends `SIGINT` (interrupt signal) |
-| ‹Ctrl›+‹D› | `^D` Sets EOF (end-of-file) condition |
-| ‹Ctrl›+‹H› | `^H` Deletes character to left (baskspace) |
-| ‹Ctrl›+‹L› | `^L` Clears the screen and homes the cursor |
-| ‹Ctrl›+‹Q› | `^Q` Un-pause output when paused with ‹Ctrl›+‹S› |
-| ‹Ctrl›+‹S› | `^S` Pause output (program continues running) |
-| ‹Ctrl›+‹V› | `^V` Enter following character literally |
-| ‹Ctrl›+‹Z› | `^Z` Place foreground process in the background |
+| ‹Ctrl+C› | `^C` Sends `SIGINT` (interrupt signal) |
+| ‹Ctrl+D› | `^D` Sets EOF (end-of-file) condition |
+| ‹Ctrl+H› | `^H` Deletes character to left (baskspace) |
+| ‹Ctrl+L› | `^L` Clears the screen and homes the cursor |
+| ‹Ctrl+Q› | `^Q` Un-pause output when paused with ‹Ctrl+S› |
+| ‹Ctrl+S› | `^S` Pause output (program continues running) |
+| ‹Ctrl+V› | `^V` Enter following character literally |
+| ‹Ctrl+Z› | `^Z` Place foreground process in the background |
 
-The key sequence: ‘‹Ctrl›+‹V› ‹Esc›’, for example, will insert an ASCII ESC character, displayed as `^[`. It will not be interpreted by the terminal. If that character appears as *output* of a script, it will be interpreted.
+The key sequence: ‘‹Ctrl+V› ‹Esc›’, for example, will insert an ASCII ESC character, displayed as `^[`. It will not be interpreted by the terminal. If that character appears as *output* of a script, it will be interpreted.
 
 This will clear the screen, and home the cursor, for example.
 
@@ -31,22 +31,22 @@ This will clear the screen, and home the cursor, for example.
 $ echo "^[[2J^[[0H"
 ```
 
-You cannot copy and paste the above code; we only show how it will appear on the screen, if for every instance of `^[`, you typed: ‘‹Ctrl›+‹V› ‹Esc›’. It might be easier to use [**`printf`**][man7-printf1], and use `\x1B` as the escape character. 
+You cannot copy and paste the above code; we only show how it will appear on the screen, if for every instance of `^[`, you typed: ‘‹Ctrl+V› ‹Esc›’. It might be easier to use [**printf**][man7-printf1], and use `\x1B` as the escape character. 
 
 ```sh
 $ printf "\x1B[2J\x1B[0H"
 ```
 
-Non-POSIX [**`echo`**][man7-echo1] implementations have a `-e` option that will cause **`echo`** to also interpret such sequences.
+Non-POSIX [**echo**][man7-echo1] implementations have a `-e` option that will cause [**echo**][man7-echo1] to also interpret such sequences.
 
 ```sh
 $ # non-POSIX:
 $ echo -e "\x1B[2J\x1B[0H" 
 ```
 
-Many terminal settings can be inspected or changed, with the [**`stty`** command][man7-stty1]. Try **`stty -a`**, to see all settings.
+Many terminal settings can be inspected or changed, with the [**stty(1)** command][man7-stty1]. Try ‘[**stty**][man7-stty1] **-a**’, to see all settings.
 
-Terminals can be reset to its normal mode with the **`reset`** command, which is useful when its settings became corrupted. Also try **`stty sane`**.
+Terminals can be reset to its normal mode with the **reset** command, which is useful when its settings became corrupted. Also try ‘[**stty**][man7-stty1] **sane**’.
 
 [w-cmp-term]:
    https://en.wikipedia.org/wiki/Computer_terminal
@@ -115,7 +115,7 @@ All terminal emulators will document the necessary files and formats to use for 
 
 Most modern terminal emulators support 256 or more colours; but may have to be enabled. Setting the *palette* of 256 colours, is called a *colour scheme* — the internet if full of custom colour schemes for all sorts of terminal emulators.
 
-The `TERM` environment variable must be set properly, for your terminal to function correctly. Since so many terminal emulators support **xterm** sequences, you can try the following if not sure:
+The **TERM** environment variable must be set properly, for your terminal to function correctly. Since so many terminal emulators support [**xterm**][w-xterm] sequences, you can try the following if not sure:
 
 ```sh
 $ export TERM=xterm-256color
@@ -127,6 +127,9 @@ GUI terminal emulators generally support [TrueType fonts][w-ttf] (TTF) or [OpenT
 
 Some terminal emulators support [ligatures][w-ligature] (if the font contains any). Several mono-spaced fonts are ‘patched’ to contain many ligatures and other symbols by way of the [Nerd Fonts][nerdfonts] patcher. Using ligatures in programming code, is a divisive topic.
 
+[w-xterm]:
+   https://en.wikipedia.org/wiki/Xterm
+   "Wikipedia — xterm"
 [w-terminfo]:
    https://en.wikipedia.org/wiki/Terminfo
    "Wikipedia — Terminfo"
