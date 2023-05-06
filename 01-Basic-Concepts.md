@@ -397,7 +397,7 @@ A command is not necessarily complete when you press the ‹CR› key; it can be
 
 ### Explicit Command Continuation
 
-A command can be continued on the next physical screen line, by ending it with a backslash and newline (linefeed) sequence (‹LF› or ‹NL›). This sequence will effectively be deleted during parsing. Your shell will display a continuation prompt, which in bash, comes from the **PS2** variable, which is commonly just: ‘**>**␣’ (greater-than and ‹SP›ace).
+A command can be continued on the next physical screen line, by ending it with a backslash and newline (linefeed) sequence (‹LF› or ‹NL›). This sequence will effectively be deleted during parsing. Your shell will display a continuation prompt, which in bash, comes from the **PS2** variable, which is commonly just: ‘\>␣’ (greater-than and ‹SP›ace).
 
 ```sh
 $ echo "|abc\
@@ -426,7 +426,7 @@ The shell will recognise when you, for example, started an [**if**][ss64-if] sta
 
 ### Delimiter Continuation
 
-The shell will also not consider a command-line complete when ‹CR› is pressed between delimiters like: `"…"`, `'…'`, `(…)`, `[…]`, and `{…}`. In the case of the single and double quote delimiters, the effect will be to add embedded newline characters.
+The shell will also not consider a command-line complete when ‹CR› is pressed between delimiters like: **"**…**"**, **'**…**'**, **(**…**)**, **[**…**]**, and **{**…**}**. In the case of the single and double quote delimiters, the effect will be to add embedded newline characters.
 
 ```sh
 $ echo "\
@@ -471,25 +471,25 @@ The terminating `EOF` did not have to be indented as well, or could have been in
 
 The kernel loads processes, provides memory for them, starts processes, and reclaims memory and other resources after process termination. Most processes are *user-land* processes; which mean they do not have low-level access to the kernel and hardware. Device drivers are typical *kernel-level* processes (Ring-0).
 
-The kernel makes sure that processes cannot access each other's memory; and schedule processor cores and processor time for each process based on priority (multi-tasking). This means processes can run *asynchronously*. The priority of a process can be changed with the [**`nice`** command][man7-nice1].
+The kernel makes sure that processes cannot access each other's memory; and schedule processor cores and processor time for each process based on priority (multi-tasking). This means processes can run *asynchronously*. The priority of a process can be changed with the [**nice** command][man7-nice1].
 
 Communication between processes (inter-process communication or IPC) can take several forms. One common method, is via sending *signals* (interrupts), which a target process can choose to ignore, or respond to. Other methods include named pipes, memory mapped files, and network or UNIX sockets.
 
 Via a command-line or GUI shell, users can start and stop processes — given appropriate permissions. GUI utilities or command-line commands can inspect running processes; send them *signals*; change there priority (or *niceness*); and even terminate them.
 
-Every process has an ID (unique integer number). All processes have a *parent process* — except for the *initial process*, traditionally called **`init`** on SysV initialisation systems),
+Every process has an ID (unique integer number). All processes have a *parent process* — except for the *initial process*, traditionally called **init** on SysV initialisation systems),
 
-Also associated with a process, is the effective user ID (UID) and group ID (GID) under which permissions the process operates. All process information can be inspected with the [**`ps`**][man7-ps1] and [**`top`**][man7-top1] commands. The **`top`** program runs full-screen, is interactive, and must be terminated by pressing the ‹Q› key.
+Also associated with a process, is the effective user ID (UID) and group ID (GID) under which permissions the process operates. All process information can be inspected with the [**ps**][man7-ps1] and [**top**][man7-top1] commands. The [**top**][man7-top1] program runs full-screen, is interactive, and must be terminated by pressing the ‹Q› key.
 
-Processes do not necessarily have to be ‘connected’, or have access to, a terminal. Such processes run in the *background*; running asynchronously with other processes. It is possible to start a process in the background from the foreground process (the shell), which is called a *job*, with a trailing ampersand (**`&`**):
+Processes do not necessarily have to be ‘connected’, or have access to, a terminal. Such processes run in the *background*; running asynchronously with other processes. It is possible to start a process in the background from the foreground process (the shell), which is called a *job*, with a trailing ampersand (**&**):
 
- * ‹*command*› &nbsp; [ ‹*options*› ][ ‹*args*› ] &nbsp; **`&`**
+ * ‹*command*› &nbsp; [ ‹*options*› ][ ‹*args*› ] &nbsp; **&**
 
-Job control commands include [**`fg`**][man7-fg1p], [**`bg`**][man7-bg1p] and [**`jobs`**][man7-jobs1p].
+Job control commands include [**fg**][man7-fg1p], [**bg**][man7-bg1p] and [**jobs**][man7-jobs1p].
 
 If the parent process of a set of background processes terminate, all background processes for the shell session, will be send a ‘hangup’ signal (`SIGHUP`), which by default means, they will terminate. The [**`nohup`**][man7-nohup1] can run background processes which will not be send this signal. The **`disown`** shell built-in can remove a job from the list of background jobs.
 
-Any process can ‘spawn’ a child processes, which inherits a copy of the parent's environment, the file descriptors for the standard I/O handles, and the current working directory. It is possible on UNIX and Linux, to ‘fork’ the current process (make a copy of itself in memory). The ‘forked’ copy can then, for example, use [**`exec`**][man7-exec1p] to replace itself with another process.
+Any process can ‘spawn’ a child processes, which inherits a copy of the parent's environment, the file descriptors for the standard I/O handles, and the current working directory. It is possible on UNIX and Linux, to ‘fork’ the current process (make a copy of itself in memory). The ‘forked’ copy can then, for example, use [**exec(1p)**][man7-exec1p] to replace itself with another process.
 
 Child processes that are still running when a parent process has already terminated, are called *zombies*. This is unusual, and definitely not desirable.
 
@@ -534,80 +534,84 @@ A parent process can also control the nature of the standard I/O handles a child
 
 ## Process Exit Codes
 
-All processes return an [exit code][w-exit] or *status code* to their parent processes when they terminate. This exit code is an integer value, and according to the POSIX standard, should only be in the range [`1`…`255`].
+All processes return an [exit code][w-exit] or *status code* to their parent processes when they terminate. This exit code is an integer value, and according to the POSIX standard, should only be in the range [1…255].
 
-A C program, for example, can return any **`int`** value, but it may be truncated to one byte, on UNIX or Linux operating systems. On Windows, it is not truncated.
+A C program, for example, can return any **int** value, but it may be truncated to one byte, on UNIX or Linux operating systems. On Windows, it is not truncated.
 
-The exit code of the *last* command, can be obtained from the special shell variable: **`$?`**. This can be inspected in an interactive shell, or in a script.
+The exit code of the *last* command, can be obtained from the special shell variable: **\$?**. This can be inspected in an interactive shell, or in a script.
 
-An exit code of **`0`**, is normally return on ‘successful completion’; and any *other* value (as the program saw fit) to indicate ‘abnormal termination’. Most of the time, we care only if a process returned **`0`** or non-**`0`**. Programs may document which exit codes they return, depending on the kind of error encountered.
+An exit code of **0**, is normally return on ‘successful completion’; and any *other* value (as the program saw fit) to indicate ‘abnormal termination’. Most of the time, we care only if a process returned **0** or non-**0**. Programs may document which exit codes they return, depending on the kind of error encountered.
 
-By default a shell running a script, will return the exit code of the last command. The **`exit`** built-in command, can be used in one of two forms:
+By default a shell running a script, will return the exit code of the last command. The [**exit(1p)**][man7-exit1p] built-in command, can be used in one of two forms:
 
- * **`exit`** &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script immediately; returning the exit code of the last prior command;
- * **`exit`** ‹*exit-code*› &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script immediately; returning the ‹*exit-code*› argument.
+ * [**exit**][man7-exit1p] &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script immediately; returning the exit code of the last prior command;
+ * [**exit**][man7-exit1p] ‹*exit-code*› &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script immediately; returning the ‹*exit-code*› argument.
 
-If the script containing an **`exit`** command is *sourced*, it will also terminate the shell, even if it is an interactive shell. If that is a possibility, then one can put the **`exit`** command in a *sub-shell* (at the expense of efficiency).
+If the script containing an [**exit**][man7-exit1p] command is *sourced*, it will also terminate the shell, even if it is an interactive shell. If that is a possibility, then one can put the [**exit**][man7-exit1p] command in a *sub-shell* (at the expense of efficiency).
  
- * **`(exit)`** &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script from sub-shell; which returns exit code of last command before **`exit`**.
- * **`(exit`** ‹*exit-code*›**`)`** &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script from sub-shell; which returns the ‹*exit-code*› argument.
+ * **(**[**exit**][man7-exit1p]**)** &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script from sub-shell; which returns exit code of last command before **`exit`**.
+ * **(**[**exit**][man7-exit1p] ‹*exit-code*›**)** &nbsp;&nbsp; $\Rightarrow$ &nbsp;&nbsp; terminate script from sub-shell; which returns the ‹*exit-code*› argument.
 
-See [`exitcode.sh`][idgh-shs1st-exitcode-sh] for an example script.
+See [**exitcode.sh**][idgh-shs1st-exitcode-sh] for an example script.
+
+[man7-exit1p]:
+   https://man7.org/linux/man-pages/man1/exit.1p.html
+   "exit(1p) — Terminate shell or script"
 
 ### Test Command
 
-The [**`test`** command's][man7-test1p] primary purpose is to produce exit codes. It has an alias **`[`**, which is more often used.. The arguments to **`test`** may resemble an expression as found is some languages. Some arguments may start with a hyphen (`-`), in which case, they are called *operators*.
+The [**test(1p)** command's][man7-test1p] primary purpose is to produce exit codes. It has an alias **[**, which is more often used. The arguments to [**test**][man7-test1p] may resemble an expression as found is some languages. Some arguments may start with a hyphen (**-**), in which case, they are called *operators*.
 
-The operators and their arguments will result in an exit code, which will either be `0`, if the expression is considered to be ‘TRUE’, or `1` otherwise, which then logically means ‘FALSE’. Here are some common ‘operators’ where we also show the exit code (**`$?`**):
+The operators and their arguments will result in an exit code, which will either be **0**, if the expression is considered to be ‘TRUE’, or **1** otherwise, which then logically means ‘FALSE’. Here are some common ‘operators’ where we also show the exit code (**\$?**):
 
- * **`-e`** ‹*file/dir*›: checks if a file or directory file exists.
+ * **-e** ‹*file/dir*›: checks if a file or directory file exists.
 
    ```sh
    $ test -e /etc/passwd && echo "$?: File exists"
    ```
 
- * **`-f`** ‹*file*›: Checks if file exists and is a regular file.
+ * **-f** ‹*file*› — Checks if file exists and is a regular file.
 
    ```sh
-   $ test -f /etc/passwd && echo "$?: Regular file"
+   $ test -f /etc/passwd && echo "$? — Regular file"
    ```
 
- * **`-d`** ‹*dir*›e: checks if ‹*dir*›rectory exists and is a directory.
+ * **-d** ‹*dir*›e — checks if ‹*dir*›rectory exists and is a directory.
 
    ```sh
-   $ test -d /etc && echo "$?: Directory exists"
+   $ test -d /etc && echo "$? — Directory exists"
    ```
 
- * **`-r`** ‹*file*›: checks if ‹*file*› exists and is readable.
+ * **-r** ‹*file*› — checks if ‹*file*› exists and is readable.
 
     ```sh
-    $ test -r /etc/passwd && echo "$?: File is readable"
+    $ test -r /etc/passwd && echo "$? — File is readable"
     ```
- * **`-w`** ‹*file*›: checks if ‹*file*› exists and is writeable.
+ * **-w** ‹*file*› — checks if ‹*file*› exists and is writeable.
 
     ```sh
-    *  test -w /tmp && echo "$?: Directory is writable"
+    *  test -w /tmp && echo "$? — Directory is writable"
     ```
 
- * **`-x`** ‹*file*›: checks if ‹*file*› exists and is executable.
+ * **-x** ‹*file*› — checks if ‹*file*› exists and is executable.
 
     ```sh
-    $ test -x /bin/sh && echo "$?: File is executable"
+    $ test -x /bin/sh && echo "$? — File is executable"
     ```
 
- * ‹*string*›<sub>1</sub> **`=`** ‹*string*›<sub>2</sub>: compares *strings* for equality.
+ * ‹*string₁*› **`=`** ‹*string₂*› — compares *strings* for equality.
 
     ```sh
-    $ test "hello" = "hello" && echo "$?: Strings are equal"
+    $ test "hello" = "hello" && echo "$? — Strings are equal"
     ```
 
- * ‹*string*›<sub>1</sub> **`=`** ‹*string*›<sub>2</sub>: compares *strings* for inequality.
+ * ‹*string₁*› **`=`** ‹*string₂*› — compares *strings* for inequality.
 
     ```sh
-    $ test "hello" != "world" && echo "$?: Strings are not equal"
+    $ test "hello" != "world" && echo "$? — Strings are not equal"
     ```
 
-Note that **`test`** does not provide a way to check if strings are greater or smaller (no *ordering* operators). The following command-line examples focus on the exit codes only:
+Note that [**test**][man7-test] does not provide a way to check if strings are greater or smaller (no *ordering* operators). The following command-line examples focus on the exit codes only:
 
 ```sh
 $ test -f /etc/passwd       ; echo $?      #⇒0 (TRUE)
@@ -618,9 +622,9 @@ $ test "hell"  = "ello"     ; echo $?      #⇒1 (FALSE)
 $ test "hell" != "ello"     ; echo $?      #⇒0 (TRUE)
 ```
 
-To compare integers as numbers and not as a sequence of characters, you can use `-eq` (equal-to), `-ne` (not-equal-to), `-gt` (greater-than), `-lt` (less-than), `-ge` (greater-or-equal-to), `-le` (less-than-or-equal-to) operators.
+To compare integers as numbers and not as a sequence of characters, you can use **-eq** (equal-to), **-ne** (not-equal-to), **-gt** (greater-than), **-lt** (less-than), **-ge** (greater-or-equal-to), and **-le** (less-than-or-equal-to), operators.
 
-The only difference between **`test`** and its alias **`[`**, is that the latter requires its last argument to be **`]`**.
+The only difference between [**test**][man7-test1p] and its alias ‘**[**’, is that the latter requires its last argument to be ‘**]**’.
 
 ```sh
 $ [ -f /etc/passwd      ]  ; echo $?      #⇒0 (TRUE)
@@ -633,7 +637,7 @@ $ [ "hell" != "ello" ]     ; echo $?      #⇒0 (TRUE)
 
 This alias exists mostly for cosmetic reasons and offers no additional value or behaviour.
 
-Commands like **`true`** always return an exit code of `0`, and **`false`** always returns and exit code of **`1`** 
+Commands like **true** always return an exit code of **0**, and **false** always returns and exit code of **1**. The colon (**:**) built-in command is equivalent to **true**, but in addition ignores any arguments passed to it.
 
 [idgh-shs1st-exitcode-sh]:
    https://github.com/incusdata/shs1st/tree/main/misc#exitcodesh--control-exit-codes
@@ -647,7 +651,7 @@ Commands like **`true`** always return an exit code of `0`, and **`false`** alwa
 
 ## Subshells
 
-A subshell is a child process initiated with: **`(‹command›)`**. Like all child processes, a subshell process inherits exported environment variables, current working directory, and standard I/O handles from the parent process (shell).
+A subshell is a child process initiated with: ‘**(**‹command›**)**’. Like all child processes, a subshell process inherits exported environment variables, current working directory, and standard I/O handles from the parent process (shell).
 
 Changes to the environment and current working directory, do not affect the parent process. Since standard output is inherited, any output of commands in the subshell will appear on the standard output of the parent process.
 
@@ -673,9 +677,9 @@ Any variables created in the subshell, will not be available in the parent shell
 
 Shells like **bash** and **zsh** allows for [process substitution][w-proc-subs], which can be used instead of a file for commands that require files for input. It can be combined with redirection and piping operators.
 
-&nbsp;&nbsp;&nbsp;&nbsp; **`<(‹command›)`**
+&nbsp;&nbsp;&nbsp;&nbsp; **<(** ‹command› **)**
 
-The [**`diff(1p)`** command][man7-diff1p] normally require two files. We can use process substitution to run commands that write to standard output instead. In the example below, we use this feature to compare two directories with [**`ls(1p)`**][man7-ls1p] and command substitution:
+The [**diff(1p)** command][man7-diff1p] normally require two files. We can use process substitution to run commands that write to standard output instead. In the example below, we use this feature to compare two directories with [**ls(1p)**][man7-ls1p] and command substitution:
 
 ```sh
 $ diff <(ls ‹dir₁›) <(ls ‹dir₂›)
@@ -684,7 +688,7 @@ $ cmdB () { echo B; echo C; echo D; echo E; }
 $ diff <(cmdA) <(cmdB)
 ```
 
-The output of the last `diff` command-line will show:
+The output of the last [**diff**][man7-diff1p] command-line will show:
 
 ```
 1d0
@@ -693,7 +697,7 @@ The output of the last `diff` command-line will show:
 > E
 ```
 
-which means that `A` does not exist in the second ‘file’, and that `E` is extra.
+which means that **A** does not exist in the second ‘file’, and that **E** is extra.
 
 A named pipe (FIFO) is created for each process substitution. Named pipes act like files, meaning normal file input/output operations works on named pipes.
 
