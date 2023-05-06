@@ -76,7 +76,7 @@ For example, here we describe a ‹*command*› succinctly:
 
 &nbsp;&nbsp;&nbsp;&nbsp;‹*command*› ⇒ ‹*program*› ‖ ‹*keyword*› ‖ ‹*built-in*› ‖ ‹*alias*› ‖ ‹*function*›
 
-Physical keyboard keys to press, for example the tab key, we will show as: ‹TAB› or ‹HT› (for *horizontal tab*); space as ‹SP›; newline as ‹NL›; carriage return as ‹CR›; the ‘q’ key as: ‹Q› (unshifted). Shift and q together, will be shown as: ‹Shift-Q›; control key and q: ‹Ctrl-Q›.
+Physical keyboard keys to press, for example the tab key, we will show as: ‹TAB› or ‹HT› (for *horizontal tab*); space as ‹SP›; newline as ‹NL›; carriage return as ‹CR›; the ‘q’ key as: ‹Q› (unshifted). Shift and **q** together, will be shown as: ‹Shift+Q›; control key and q: ‹Ctrl+Q›.
 
 # Finding Help
 
