@@ -711,7 +711,7 @@ Background processes, or *jobs*, are child processes that are *asynchronously*  
  * [**nohup**][man7-nohup1p] ‹command› **&** &nbsp; ⇒ &nbsp; run ‹*command*› in the background, but will not terminate when the parent process terminates.
  * ‹Ctrl-Z› &nbsp; ⇒ &nbsp; suspend a foreground process in the background.
 
-The [**`nohup(1p)`** command][man7-nohup1p] will have two effects:
+The [**nohup(1p)** command][man7-nohup1p] will have two effects:
 
  * Output will be appended  to a **nohup.out** file by default; and
  * It will prevent SIGHUP (**HUP**) to be send to the background process.
@@ -762,18 +762,18 @@ Other commands that affect jobs are:
 
 ## Standard I/O
 
-UNIX-like operating systems provide each process with at least three abstract [stream][w-stream] devices, which at low level, are represented with integer [file descriptors][w-file-desc], namely: *standard input* or `stdin` (`0`); *standard output* or `stdout` (`1`); and *standard error* or `stderr` (`2`). This is also true for Windows console applications, but not GUI programs.
+UNIX-like operating systems provide each process with at least three abstract [stream][w-stream] devices, which at low level, are represented with integer [file descriptors][w-file-desc], namely: *standard input* or ‘stdin’ (**0**); *standard output* or ‘stdout’ (**1**); and *standard error* or ‘stderr’ (**2**). This is also true for Windows console applications, but not GUI programs.
 
-Many programs will write text to standard output by default, which they treat as a text *file* (stream). This convention also applies to shell output commands like [**`echo`**][man7-echo1], [**`printf`**][man7-printf1], [**`cat`**][man7-cat1], and many others.
+Many programs will write text to standard output by default, which they treat as a text *file* (stream). This convention also applies to shell output commands like [**echo**][man7-echo1], [**printf**][man7-printf1], [**cat**][man7-cat1], and many others.
 
-Error messages are normally written to standard error, but will appear alongside standard output text on the same terminal display, unless redirected. The `echo` and `printf` commands can be force to write to standard error (`2`), by tying it to standard output (`1`):
+Error messages are normally written to standard error, but will appear alongside standard output text on the same terminal display, unless redirected. The [**echo**][man7-echo1] and [**printf**][man7-printf1] commands can be force to write to standard error (**2**), by tying it to standard output (**1**):
 
  * **`1>&2`** ‹*command*› &nbsp; ‹*arg*› …
  * **`>&2`** ‹*command*› &nbsp; ‹*arg*› …
 
-The `1` (for standard output), is the default descriptor, and can thus be omitted as shown in the second variant. This sequence can also appear at the end. See the [Redirection][brm-redir] chapter of the Bash Reference Manual for more detail.
+The **1** (for standard output), is the default descriptor, and can thus be omitted as shown in the second variant. This sequence can also appear at the end. See the [Redirection][brm-redir] chapter of the Bash Reference Manual for more detail.
 
-Some programs will read from a file, which they require as an argument. By tradition, they will read from the standard input file stream, when not provided a filename as argument. Examples are [**`cat`**][man7-cat1] and [**`sort`**][man7-sort1].
+Some programs will read from a file, which they require as an argument. By tradition, they will read from the standard input file stream, when not provided a filename as argument. Examples are [**cat**][man7-cat1] and [**sort**][man7-sort1].
 
 [w-stream]:
    https://en.wikipedia.org/wiki/Stream_(computing)
