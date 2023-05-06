@@ -605,13 +605,13 @@ The operators and their arguments will result in an exit code, which will either
  * ‹*string₁*› **=** ‹*string₂*› &nbsp; $\Rightarrow$ &nbsp; compares *strings* for equality.
 
     ```sh
-    $ test "hello" = "hello" && echo "$? &nbsp; $\Rightarrow$ &nbsp; Strings are equal"
+    $ test "hello" = "hello" && echo "$? — Strings are equal"
     ```
 
  * ‹*string₁*› **!=** ‹*string₂*› &nbsp; $\Rightarrow$ &nbsp; compares *strings* for inequality.
 
     ```sh
-    $ test "hello" != "world" && echo "$? — Strings are not equal"
+    $ test "hello" != "world" && echo "$? — Strings not equal"
     ```
 
 Note that [**test**][man7-test1p] does not provide a way to check if strings are greater or smaller (no *ordering* operators). The following command-line examples focus on the exit codes only:
