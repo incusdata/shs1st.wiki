@@ -196,7 +196,7 @@ $ echo "$(which $0)"             #←get full path.
 $ grep "$(whoami)" /etc/passwd   #←login shell in passwd file.
 ```
 
-> **NOTE** — In this context, the **$0** variable is only useful on the command-line. In a script, it will contain the name of the script.
+> **NOTE** — In this context, the `$0` variable is only useful on the command-line. In a script, it will contain the name of the script.
 
 [w-linux-distro]:
    https://en.wikipedia.org/wiki/Linux_distribution
@@ -240,7 +240,7 @@ In general then, if you run scripts with **sh**, it will be interpreted using PO
 
  * **sh** ‹*script*›
 
-This will also be true if a) the script is executable, and b) has a **#!/usr/bin/sh** in the [shebang][w-shebang] (hash-bang) line, and c) is executed as a ‹*command*› and not as an argument to a shell.
+This will also be true if a) the script is executable, and b) has ‘**#!/usr/bin/sh**’ as its [shebang][w-shebang] (hash-bang) line, and c) is executed as a ‹*command*› and not as an argument to a shell.
 
 ## Script Shell
 
@@ -292,10 +292,10 @@ Most types of shell expansions are POSIX-compatible and can be used in any POSIX
    Expands **~** (tilde) into the current user's home directory. Use **\$HOME** in scripts!
 
  * **Variable expansion**<br/>
-   Either with ‘**\$**‹*var*›’, or ‘**\${**‹*var*›**}**’, or **\${**‹*var*›‹*operator*›‹*value*›**}**’, where the ‹*operator*› are from a set of characters like: ‘**=**’, and ‘**:**’ (or a combination).
+   Either with ‘**\$**‹*var*›’, or ‘**\${**‹*var*›**}**’, or **\${**‹*var*›‹*operator*›‹*value*›**}**’, where the ‹*operator*› is from a set of characters like: ‘**=**’, and ‘**:**’ (or a combination).
 
  * **Command substitution**<br/>
-   Allows you to embed the standard output of a command within an argument, by enclosing it in ‘**\$()**’.
+   Allows you to embed the standard output of a command within an argument, by enclosing it in ‘**\$(** ‹*command*› **)**’.
 
  * **Arithmetic expansion**<br/>
    POSIX shells support arithmetic with: ‘**\$((** ‹*expr*› **))**’.
@@ -333,7 +333,7 @@ Shells define some meta-characters or *special characters*, which have syntactic
  * ` *  ?  [  ]  #  ~  =  %` &nbsp; ← &nbsp; may depend on context to be special.
  * ` { } ` &nbsp; ← &nbsp; may sometimes be necessary to quote or escape.
 
-Where `‹SP›` is [ASCII][w-ascii] space, `‹HT›` is ASCII horizontal tab, sometimes shown as ‹TAB›, and `‹LF›` is ASCII linefeed, sometimes called *newline* and shown as ‹NL›.
+Where ‹SP› is [ASCII][w-ascii] space, ‹HT› is ASCII horizontal tab, sometimes shown as ‹TAB›, and ‹LF› is ASCII linefeed, sometimes called *newline* and shown as ‹NL›.
 
 See [**special_chars.sh**][idgh-shs1st-misc-special_chars_sh] for an example script that uses all the options below to render these special characters.
 
@@ -361,7 +361,7 @@ Shells provide two forms of quoting:
 
 > **NOTE** — Sometimes these are called *strings*, because we often need spaces as part of an argument, and will then often quote the argument because ‹SP› is a special character.
 
-Inside single quote delimiters, no character is special; not even `\`. This means that you cannot embed a single quote between the two delimiters with `'it\'s'`. You may have to do something like this: `'it'\''s'`. It is still one argument, since arguments are delimited by spaces.
+Inside single quote delimiters, no character is special; not even backslash (**\\**). This means that you cannot embed a single quote between the two delimiters with `'it\'s'`. You may have to do something like this: `'it'\''s' fine`, or `'it'"'s fine"` (compound strings). Both are still treated as *one* argument, since arguments are delimited by spaces.
 
 ```sh
 $ echo "\"Hello there\", World!"
@@ -373,7 +373,7 @@ $ echo \| \; \> \< \( \) \$ \\ \" \'
 $ echo \| \; \> \< \( \) \$ \\ \" \'
 ```
 
-The dollar sign (`$`) expansion character retains its meaning inside double quotes. This applies to all the [expansions][idgh-shs1st-wiki-vars-exp] or *substitutions* that uses `$`, even command substitution: `$(‹command›)`.
+The dollar sign (**\$**) expansion character retains its meaning inside double quotes. This applies to all the [expansions][idgh-shs1st-wiki-vars-exp] or *substitutions* that uses **\$**, even command substitution: ‘**\$(** ‹command› **)**’.
 
 ```sh
 $ name="World"
@@ -383,10 +383,10 @@ $ echo "$(echo \"HI\") World!"   #⇒"HI" World!
 $ echo '$(echo \"HI\") World!'   #⇒$(echo \"HI\") World!
 $ echo "2 * 3 = $(expr 2 * 3)"   #⇒2 * 3 = 6
 ```
+
 [idgh-shs1st-wiki-vars-exp]:
   03-Variables#variable-expansion
   "GitHub — Incus Data / Shell Script First / Wiki / Variables # Variable Expansion"
-
 [idgh-shs1st-misc-special_chars_sh]:
    https://github.com/incusdata/shs1st/tree/main/misc#special_charssh--show-shell-special-characters
    "GitHub — Incus Data / Shell Script First / Miscellaneous / special_chars.sh"
