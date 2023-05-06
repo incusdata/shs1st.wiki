@@ -195,7 +195,7 @@ $ foo                                #⇒foo's lvar=123
 $ echo lvar                          #⇒
 ```
 
-The only really portable alternative, is to **`unset`** variables created in the function.
+The only really portable alternative, is to [**unset**][man7-unset1p] variables created in the function.
 
 ```sh
 $ foo() {
@@ -207,8 +207,11 @@ $ foo                                #⇒foo's lvar=123
 $ echo lvar                          #⇒
 ```
 
-If you can risk the non-POSIX-compliance, we recommend you use **`local`**. It works with the **`sh`** shell on most Linux distributions.
+If you can risk the non-POSIX-compliance, we recommend you use [**local**][ss64-local]. It works with the **sh** shell on most Linux distributions.
 
+[man7-unset1p]:
+   https://man7.org/linux/man-pages/man1/unset.1p.html
+   "unset(1p) — Unset values and attributes of variables and functions"
 [so-sh-local]:
    https://unix.stackexchange.com/a/493743
    "StackOverflow — List of shells that support `local` keyword for defining
@@ -216,6 +219,9 @@ If you can risk the non-POSIX-compliance, we recommend you use **`local`**. It w
 [w-scope-dyn]:
    https://en.wikipedia.org/wiki/Scope_(computer_science)#Dynamic_scope
    "Wikipedia — Scope (computer science) # Dynamic Scope"
+[ss64-local]:
+   https://ss64.com/bash/local.html
+   "SS64 — Bash — local (create local variables)"
 
 # Function Results
 
@@ -232,12 +238,12 @@ We shall look at each of these options in turn.
 
 ## Exit Code Results
 
-By default: when a function returns after a call, the **`$?`** special variable will contain the exit code of the last command run inside the function. Otherwise: Functions can explicitly ‘return’ an exit code using the **`return`** built-in:
+By default: when a function returns after a call, the **`$?`** special variable will contain the exit code of the last command run inside the function. Otherwise: Functions can explicitly ‘return’ an exit code using the [**return**][man7-return1p] built-in:
 
- * **`return`**
- * **`return`** &nbsp; ‹*exit-code*›
+ * [**return**][man7-return1p]
+ * [**return**][man7-return1p] &nbsp; ‹*exit-code*›
 
-Effectively, every function has an implicit `return` at the end; but the syntax allows an explicit `return` command. Without an argument, `return` will return the exit code of the previous command.
+Effectively, every function has an implicit [**return**][man7-return1p] at the end; but the syntax allows an explicit [**return**][man7-return1p] command. Without an argument, [**return**][man7-return1p] will return the exit code of the previous command.
 
 ```sh
 $ demo() { ls xxx; }               #←return `ls` exit code.
@@ -246,11 +252,15 @@ $ demo() { ls xxx; return; }       #←return `ls` exit code.
 $ demo; echo $?                    #⇒2
 ```
 
-A ‘**`return`**’ or ‘**`return`** ‹*exit-code*›’ can appear anywhere; even multiple times, but no commands after a `return` will execute.
+A ‘[**return**][man7-return1p]’ or ‘**[return][man7-return1p]** ‹*exit-code*›’ can appear anywhere; even multiple times, but no commands after a [**return**][man7-return1p] will execute.
+
+[man7-return1p]:
+   https://man7.org/linux/man-pages/man1/return.1p.html
+   "return(1p) — Return from function or sourced script"
 
 ## Standard Output Results
 
-A function can ‘return’ a result by writing it to standard output using commands like **`echo`** or **`printf`**. These commands write text to standard output. We can use command substitution to ‘capture’ the standard output of *any* command, including functions.
+A function can ‘return’ a result by writing it to standard output using commands like [**echo(1p)**][man7-echo1p] or [**printf**][man7-printf1p]. These commands write text to standard output. We can use command substitution to ‘capture’ the standard output of *any* command, including functions.
 
 ```sh
 $ demo() { echo "A RESULT"; }
@@ -260,6 +270,13 @@ $ echo "Result: $result"           #⇒Result: A RESULT
 ```
 
 This the technique with the fewest surprises and hidden behaviours; as long as the caller uses command-substitution.
+
+[man7-echo1p]:
+   https://man7.org/linux/man-pages/man1/echo.1p.html
+   "echo(1p) — Write arguments to standard output"
+[man7-printf1p]:
+   https://man7.org/linux/man-pages/man1/printf.1p.html
+   "printf(1p) — Write formatted result to standard output"
 
 ## Result Variables
 
