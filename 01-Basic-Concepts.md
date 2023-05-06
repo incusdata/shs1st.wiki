@@ -564,54 +564,54 @@ The [**test(1p)** command's][man7-test1p] primary purpose is to produce exit cod
 
 The operators and their arguments will result in an exit code, which will either be **0**, if the expression is considered to be ‘TRUE’, or **1** otherwise, which then logically means ‘FALSE’. Here are some common ‘operators’ where we also show the exit code (**\$?**):
 
- * **-e** ‹*file/dir*›: checks if a file or directory file exists.
+ * **-e** ‹*file/dir*› &nbsp; — &nbsp; checks if a file or directory file exists.
 
    ```sh
    $ test -e /etc/passwd && echo "$?: File exists"
    ```
 
- * **-f** ‹*file*› — Checks if file exists and is a regular file.
+ * **-f** ‹*file*› &nbsp;—&nbsp; Checks if file exists and is a regular file.
 
    ```sh
-   $ test -f /etc/passwd && echo "$? — Regular file"
+   $ test -f /etc/passwd && echo "$? &nbsp;—&nbsp; Regular file"
    ```
 
- * **-d** ‹*dir*›e — checks if ‹*dir*›rectory exists and is a directory.
+ * **-d** ‹*dir*›e &nbsp;—&nbsp; checks if ‹*dir*›rectory exists and is a directory.
 
    ```sh
-   $ test -d /etc && echo "$? — Directory exists"
+   $ test -d /etc && echo "$? &nbsp;—&nbsp; Directory exists"
    ```
 
- * **-r** ‹*file*› — checks if ‹*file*› exists and is readable.
+ * **-r** ‹*file*› &nbsp;—&nbsp; checks if ‹*file*› exists and is readable.
 
     ```sh
-    $ test -r /etc/passwd && echo "$? — File is readable"
+    $ test -r /etc/passwd && echo "$? &nbsp;—&nbsp; File is readable"
     ```
- * **-w** ‹*file*› — checks if ‹*file*› exists and is writeable.
+ * **-w** ‹*file*› &nbsp;—&nbsp; checks if ‹*file*› exists and is writeable.
 
     ```sh
-    *  test -w /tmp && echo "$? — Directory is writable"
+    *  test -w /tmp && echo "$? &nbsp;—&nbsp; Directory is writable"
     ```
 
- * **-x** ‹*file*› — checks if ‹*file*› exists and is executable.
+ * **-x** ‹*file*› &nbsp;—&nbsp; checks if ‹*file*› exists and is executable.
 
     ```sh
-    $ test -x /bin/sh && echo "$? — File is executable"
+    $ test -x /bin/sh && echo "$? &nbsp;—&nbsp; File is executable"
     ```
 
- * ‹*string₁*› **`=`** ‹*string₂*› — compares *strings* for equality.
+ * ‹*string₁*› **=** ‹*string₂*› &nbsp;—&nbsp; compares *strings* for equality.
 
     ```sh
-    $ test "hello" = "hello" && echo "$? — Strings are equal"
+    $ test "hello" = "hello" && echo "$? &nbsp;—&nbsp; Strings are equal"
     ```
 
- * ‹*string₁*› **`=`** ‹*string₂*› — compares *strings* for inequality.
+ * ‹*string₁*› **!=** ‹*string₂*› &nbsp;—&nbsp; compares *strings* for inequality.
 
     ```sh
-    $ test "hello" != "world" && echo "$? — Strings are not equal"
+    $ test "hello" != "world" && echo "$? &nbsp;—&nbsp; Strings are not equal"
     ```
 
-Note that [**test**][man7-test] does not provide a way to check if strings are greater or smaller (no *ordering* operators). The following command-line examples focus on the exit codes only:
+Note that [**test**][man7-test1p] does not provide a way to check if strings are greater or smaller (no *ordering* operators). The following command-line examples focus on the exit codes only:
 
 ```sh
 $ test -f /etc/passwd       ; echo $?      #⇒0 (TRUE)
@@ -707,26 +707,26 @@ A shell will wait for commands in subshells to complete before it continues with
 
 Background processes, or *jobs*, are child processes that are *asynchronously*  running in the background. A background job relinquishes control of the keyboard. The shell do not wait for them to complete. A background process can be created with:
 
- * `‹command› &` &nbsp; ⇒ &nbsp; run ‹*command*› in the background.
- * `nohup ‹command› &` &nbsp; ⇒ &nbsp; run ‹*command*› in the background, but will not terminate when the parent process terminates.
+ * ‹command› **&** &nbsp; ⇒ &nbsp; run ‹*command*› in the background.
+ * [**nohup**][man7-nohup1p] ‹command› **&** &nbsp; ⇒ &nbsp; run ‹*command*› in the background, but will not terminate when the parent process terminates.
  * ‹Ctrl-Z› &nbsp; ⇒ &nbsp; suspend a foreground process in the background.
 
 The [**`nohup(1p)`** command][man7-nohup1p] will have two effects:
 
- * Output will be appended  to a `nohup.out` file by default; and
- * It will prevent `SIGHUP` to be send to the background process.
+ * Output will be appended  to a **nohup.out** file by default; and
+ * It will prevent SIGHUP (**HUP**) to be send to the background process.
 
-The `SIGHUP` command is normally send to background processes when their parent process terminates. Their default behaviour is to terminate normally.
+The SIGHUP signal is normally send to background processes when their parent process terminates. Their default behaviour is to terminate normally.
 
 A [subshell](#subshells) can be placed in the background, but not functions (since functions live in the environment of the parent shell, and are not exported).
 
 Other commands that affect jobs are:
 
- * [**`jobs(1p)`**][man7-jobs1p] &nbsp; ⇒ &nbsp; list background jobs.
- * [**`fg(1p)`**][man7-fg1p] &nbsp; ⇒ &nbsp; bring background job to foreground.
- * [**`bg(1p)`**][man7-bg1p] &nbsp; ⇒ &nbsp; resume a stopped job in background.
- * [**`kill(1p)`**][man7-kill1p] &nbsp; ⇒ &nbsp; send signal to background process.
- * [**`wait(1p)`**][man7-wait1p] &nbsp; ⇒ &nbsp; wait for background process to complete.
+ * [**jobs(1p)**][man7-jobs1p] &nbsp; ⇒ &nbsp; list background jobs.
+ * [**fg(1p)**][man7-fg1p] &nbsp; ⇒ &nbsp; bring background job to foreground.
+ * [**bg(1p)**][man7-bg1p] &nbsp; ⇒ &nbsp; resume a stopped job in background.
+ * [**kill(1p)**][man7-kill1p] &nbsp; ⇒ &nbsp; send signal to background process.
+ * [**wait(1p)**][man7-wait1p] &nbsp; ⇒ &nbsp; wait for background process to complete.
 
 [man7-diff1p]:
    https://man7.org/linux/man-pages/man1/diff.1p.html
