@@ -275,6 +275,53 @@ $ demo; echo "Result: $MY_VAR"    #⇒Result: A RESULT
 
 A function can even **`export`** a variable. Again: this has limited use and can create problems in larger scripts.
 
+You can also decide to pass the name of a variable to a function. The function can then store its result in the variable named. For this to work in POSIX-compliant shells, we need the rather unsafe [**`eval`**][man7-eval1p] command.
+
+```sh
+#!/usr/bin/env sh
+demo() { eval "$1"'="A RESULT"' }
+demo RES; echo "Result: $RES"     #⇒Result: A RESULT
+```
+
+In practice, you must be careful with [**eval**][man7-eval1p] and sanitise any expansions. In the function above, for example, you should make sure that `$1` contains a valid variable name, and not some other code.
+
+The **bash** and **zsh** shells allow for *indirect* variable expansion:
+
+&nbsp;&nbsp;&nbsp;&nbsp; `${!‹varname›}`
+
+The value of ‹*varname*› should contain the name of a variable whose value you want to expand. This cannot however be used for assignment… you still have to use [**eval**][man7-eval1p]. In the example below, we use a regular expression to validate the first argument, which should be a variable name.
+
+```sh
+#!/usr/bin/env bash
+#
+demo() {
+   R="$1"
+   if [[ $R =~ ^[_a-zA-Z][_a-zA-Z0-9]*$ ]]; then
+      eval "$R='A RESULT!'"
+   else
+      1>&2 echo "Bad variable name: '$R'"
+      return 1
+   fi
+   echo "$R = ${!R}"              #←indirection example.
+   }
+
+demo "rm -rf /;X"                 #⇒Bad variable name…
+demo RV                           #⇒RV = A RESULT
+echo "RV = $RV"                   #⇒RV = A RESULT
+```
+
+To get the expansion of a variable whose name is in ‹*varname*› in POSIX shells, you have to use [**eval**][man7-eval1p]. The [**eval**][man7-eval1p] itself does not output anything, so we have to use **echo**.
+
+```sh
+realvar="REAL VALUE"
+varname=realvar
+eval echo "$varname = \${$varname}"
+```
+
+[man7-eval1p]:
+   https://man7.org/linux/man-pages/man1/eval.1p.html
+   "eval(1p) — Construct command by concatenating arguments"
+
 ## Exit in Function
 
 It is possible to terminate a script by calling the **`exit`** command; either with a simple ‘**`exit`**’, or with ‘**`exit`** ‹*exit-code*›’. The script will then terminate, and its exit code will be either the exit code of the previous command, or ‹*exit-code*› if the second variant is used.
