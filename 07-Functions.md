@@ -310,7 +310,7 @@ demo RV                           #⇒RV = A RESULT
 echo "RV = $RV"                   #⇒RV = A RESULT
 ```
 
-To get the expansion of a variable whose name is in ‹*varname*› in POSIX shells, you have to use [**eval**][man7-eval1p]. The [**eval**][man7-eval1p] itself does not output anything, so we have to use **echo**.
+To get the expansion of a variable whose name is in ‹*varname*› in POSIX shells, you have to use [**eval**][man7-eval1p]. The [**eval**][man7-eval1p] itself does not output anything, so you must evaluate the **echo** command.
 
 ```sh
 realvar="REAL VALUE"
