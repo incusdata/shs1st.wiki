@@ -308,6 +308,8 @@ $ info info
 
  * [**Linux Man Pages Online**](https://www.man7.org/linux/man-pages/) — Search the Linux **man** database online.
 
+ * [**Man Page Repository**](https://manrepository.com/) — Another collection of Linux-specific Man pages.
+
  * [**Linux Documentation**](https://linux.die.net/) — Linux documentation, HOWTOs, and **man** pages.
 
  * [**SS64**](https://ss64.com/bash/) — Several **bash**-specific **man** pages.
