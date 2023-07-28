@@ -123,18 +123,18 @@ In this mode, you can navigate and manipulate the text using 'vi'-style commands
  * ‹H› ‖ ‹Left› &nbsp; ← &nbsp; Move one character backward (left).
  * ‹L› ‖ ‹Right› &nbsp; ← &nbsp; Move one character forward (right).
  * ‹0› ‖ ‹Home› &nbsp; ← &nbsp; Move to the beginning of the line.
- * ‹$› ‖ ‹End› &nbsp ← &nbsp; Move to the end of the line.
- * ‹W› &nbsp ← &nbsp; Move to the beginning of the next word.
- * ‹B› &nbsp ← &nbsp; Move to the beginning of the previous word.
- * ‹D›‹D› &nbsp ← &nbsp; Cut (delete) the entire line.
- * ‹Shift+D› &nbsp ← &nbsp; Cut (delete) from the cursor to the end of the line.
- * ‹U› &nbsp ← &nbsp; Undo the last change.
- * ‹Ctrl+R› &nbsp ← &nbsp; Redo the last undone change.
- * ‹Shift+K› &nbsp ← &nbsp; Recall the previous command from history.
- * ‹Shift+J› &nbsp ← &nbsp; Recall the next command from history.
- * ‹/› &nbsp ← &nbsp; Search backward in command history.
- * ‹i› &nbsp ← &nbsp; Enter Insert mode before the current cursor position.
- * ‹a› &nbsp ← &nbsp; Enter Insert mode after the current cursor position.
+ * ‹$› ‖ ‹End› &nbsp; ← &nbsp; Move to the end of the line.
+ * ‹W› &nbsp; ← &nbsp; Move to the beginning of the next word.
+ * ‹B› &nbsp; ← &nbsp; Move to the beginning of the previous word.
+ * ‹D›‹D› &nbsp; ← &nbsp; Cut (delete) the entire line.
+ * ‹Shift+D› &nbsp; ← &nbsp; Cut (delete) from the cursor to the end of the line.
+ * ‹U› &nbsp; ← &nbsp; Undo the last change.
+ * ‹Ctrl+R› &nbsp; ← &nbsp; Redo the last undone change.
+ * ‹Shift+K› &nbsp; ← &nbsp; Recall the previous command from history.
+ * ‹Shift+J› &nbsp; ← &nbsp; Recall the next command from history.
+ * ‹/› &nbsp; ← &nbsp; Search backward in command history.
+ * ‹i› &nbsp; ← &nbsp; Enter Insert mode before the current cursor position.
+ * ‹a› &nbsp; ← &nbsp; Enter Insert mode after the current cursor position.
 
 ### Insert Mode
 
