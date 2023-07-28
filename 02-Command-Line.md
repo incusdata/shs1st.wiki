@@ -65,10 +65,10 @@ Command-line editing in a shell provides an interactive way to modify the comman
 
 Here are some common features, shortcut keys:
 
- * ‹Ctrl+A› ‖ ‹Home› &nbsp ← &nbsp; Move to the beginning of the line.
- * ‹Ctrl+E› ‖ ‹End› &nbsp ← &nbsp; Move to the end of the line.
- * ‹Ctrl+B› ‖ ‹Left› &nbsp ← &nbsp; Move one character backward (left).
- * ‹Ctrl+F› ‖ ‹Right› &nbsp ← &nbsp; Move one character forward (right).
+ * ‹Ctrl+A› ‖ ‹Home› &nbsp; ← &nbsp; Move to the beginning of the line.
+ * ‹Ctrl+E› ‖ ‹End› &nbsp; ← &nbsp; Move to the end of the line.
+ * ‹Ctrl+B› ‖ ‹Left› &nbsp; ← &nbsp; Move one character backward (left).
+ * ‹Ctrl+F› ‖ ‹Right› &nbsp; ← &nbsp; Move one character forward (right).
 
 ### Deleting and Inserting Text
 
