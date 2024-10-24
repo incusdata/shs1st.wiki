@@ -800,3 +800,47 @@ Some programs will read from a file, which they require as an argument. By tradi
    https://www.gnu.org/software/bash/manual/html_node/Redirections.html 
    "Bash Manual — Redirections"
 
+## Here Documents
+
+Although we can split quoted strings across physical lines, shells provide another way to provide text spanning lines called [here documents][w-heredoc] (as do some other languages). Abstractly, a here document creates an ‘in-memory’ temporary file which is made available on the standard input of a ‹*command*›.
+
+The basic syntax involve: ‘‹*command*› **`<<`** ‹*ident*› … ‹*ident*›’ where the last ‹*ident*›ifier must be on a line by itself, and must be identical to the first. Between these two delimiters, several lines of text may appear. Command expansion and variable expansion is supported like in double quote delimited strings.
+
+Expansion can be prevented with: ‘‹*command*› **`<<`** **`**‹*ident*›**`** … ‹*ident*›’. Do not add the single quotes around the last ‹*ident*›ifier.
+
+Many use `EOF` or `EOS` as the ‹*ident*›ifiers.
+
+```sh
+$ NAME="ABC DEF"
+$ cat << EOF
+$ This is some text that 
+$ continues here. NAME=$NAME
+$ EOF
+```
+ 
+Note that we use **`cat`** (which reads from standard input), and not **`echo`** (which does not read from standard input).
+
+Using the [**exec(1p)**][man7-exec1p] command's ability to create (open) new file descriptors, and the fact that here documents create logical file streams, we can create ‘in-memory heredocs’.
+
+```sh
+exec 3<< EOF
+Some text that is buffered in memory,
+attached to file descriptor 3.
+EOF
+# now we can read from 3 any time.
+content=$(cat <&3)
+echo "$content"
+# close 3 when done.
+exec 3<&-
+```
+
+We can thus read from the in-memory heredoc with file descriptor 3 just like we can read from standard input or other file descriptor. But it is not associated with any physical or temporary file.
+
+Once read from, it will be in end-of-file (EOF) state, and further reading will have no effect. It is considered good practice to close any file descriptor once we are done with it, and here it is no exception.
+
+[w-heredoc]:
+   https://en.wikipedia.org/wiki/Here_document
+   "Wikipedia — Here Documents"
+[man7-exec1p]:
+   https://man7.org/linux/man-pages/man1/exec.1p.html
+   "exec(1p) — Execute commands and open, close, or copy, file descriptors"
