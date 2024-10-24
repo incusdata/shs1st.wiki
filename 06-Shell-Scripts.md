@@ -812,3 +812,35 @@ See [**`getopts_demo.sh`**][idgh-shs1st-misc-getopts_demo_sh] for an example scr
 [idgh-shs1st-misc-getopts_demo_sh]:
    https://github.com/incusdata/shs1st/tree/main/misc#getopt_demosh--posix-options
    "GitHub — Incus Data / Shell Script First / Miscellaneous / POSIX Options"
+
+## True & False
+
+Apart from the commands **`true`** and **`false`**, we also have the colon: **`:`** as an alias for **`true`**. It is often seen in script examples:
+
+```sh
+: ; echo $?
+if : ; then echo "TRUE"; fi
+while :; do
+    print "Infinite loop"
+done
+```
+
+Strangely enough, **`:`** can syntactically be followed by arguments which are ignored, leading to examples like this:
+
+```sh
+if : true; then echo "TRUE"; else echo "FALSE"; fi
+```
+Which is nonsensical, since the following will also output `TRUE`:
+
+```sh
+if : false; then echo "TRUE"; else echo "FALSE"; fi
+if : blah blah blah; then echo "TRUE"; else echo "FALSE"; fi
+```
+
+There seems to be little practical use for the **`:`** being an alias for **`true`**, in addition to ‘consuming’ all arguments; but then, the **`true`** command also ignores any arguments you pass. You can use either to make long ‘comments’:
+
+```sh
+: ' This is effectively a comment thats spans
+    many lines, but has no practical effect
+    otherwise; it is ignored by the shell.'
+```
