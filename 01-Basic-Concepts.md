@@ -384,6 +384,23 @@ $ echo '$(echo \"HI\") World!'   #⇒$(echo \"HI\") World!
 $ echo "2 * 3 = $(expr 2 * 3)"   #⇒2 * 3 = 6
 ```
 
+### Compound Strings
+
+A compound string arises when we use two quoted strings without separation between them, that is to be treated as *one* string (e.g., one argument):
+
+```sh
+echo 'A"B"C'"D'E'F"
+```
+
+The `echo` command gets *one* argument: `A"B"CD'E'F`. Normally the two strings use different delimiters, but is entirely possible to use the same delimiter for both, though not particularly useful:
+
+```sh
+echo "ABC""DEF"
+echo 'ABC''DEF'
+```
+
+Variable and command expansion is performed *first*, so will only work as expected with the double quoted part.
+
 [idgh-shs1st-wiki-vars-exp]:
   03-Variables#variable-expansion
   "GitHub — Incus Data / Shell Script First / Wiki / Variables # Variable Expansion"
