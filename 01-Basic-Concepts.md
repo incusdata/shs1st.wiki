@@ -800,7 +800,7 @@ Some programs will read from a file, which they require as an argument. By tradi
    https://www.gnu.org/software/bash/manual/html_node/Redirections.html 
    "Bash Manual — Redirections"
 
-## Here Documents
+# Here Documents
 
 Although we can split quoted strings across physical lines, shells provide another way to provide text spanning lines called [here documents][w-heredoc] (as do some other languages). Abstractly, a here document creates an ‘in-memory’ temporary file which is made available on the standard input of a ‹*command*›.
 
