@@ -34,7 +34,7 @@ This wiki contain several pages which make [assumptions](#assumptions) regarding
 
 ## Assumptions
 
-For the most part, we assume that readers can open a shell in a terminal, and are familiar with the shell's interactive [command-line interface][w-cli] ([REPL][w-repl]); but we may mention not-so-common features some may not be aware of. Similarly, we assume an editor is available — preferably a [programmer's editor][w-code-ed].
+For the most part, we assume that readers can open a shell in a terminal, and are familiar with the shell's interactive [command-line interface][w-cli] ([REPL][w-repl]); but we may mention not-so-common features some may not be aware of. Similarly, we assume an editor is available — preferably a [programmer's editor][w-code-ed], but [nano][w-nano] will suffice.
 
 [w-cli]:
    https://en.wikipedia.org/wiki/Command-line_interface
@@ -45,6 +45,9 @@ For the most part, we assume that readers can open a shell in a terminal, and ar
 [w-code-ed]:
    https://en.wikipedia.org/wiki/Source-code_editor
    "Wikipedia — Source-code Editor"
+[w-nano]:
+   https://en.wikipedia.org/wiki/GNU_nano
+   "Wikipedia — GNU nano"
 
 ## Conventions
 
@@ -74,7 +77,7 @@ Some Unicode characters we use as shorthand:
 
 For example, here we describe a ‹*command*› succinctly:
 
-&nbsp;&nbsp;&nbsp;&nbsp;‹*command*› ⇒ ‹*program*› ‖ ‹*keyword*› ‖ ‹*built-in*› ‖ ‹*alias*› ‖ ‹*function*›
+&nbsp;&nbsp;&nbsp;&nbsp;‹*command*› ⇒ ‹*keyword*› ‖ ‹*built-in*› ‖ ‹*alias*› ‖ ‹*function*› ‹*program*›
 
 Physical keyboard keys to press, for example the tab key, we will show as: ‹TAB› or ‹HT› (for *horizontal tab*); space as ‹SP›; newline as ‹NL›; carriage return as ‹CR›; the ‘q’ key as: ‹Q› (unshifted). Shift and **q** together, will be shown as: ‹Shift+Q›; control key and q: ‹Ctrl+Q›.
 
